@@ -22,6 +22,8 @@ export async function groqJson(options: {
   schema: Record<string, unknown>;
   maxTokens: number;
   timeoutMs?: number;
+  /** Aborts the call when the visitor leaves (the route passes the request's signal). */
+  signal?: AbortSignal;
 }): Promise<GroqResult> {
   const key = process.env.GROQ_API_KEY;
   if (!key) throw new GroqError("not-configured");
@@ -41,7 +43,10 @@ export async function groqJson(options: {
         // gpt-oss models reason before answering; low effort keeps within the free token budget.
         ...(model.startsWith("openai/gpt-oss") ? { reasoning_effort: "low", include_reasoning: false } : {}),
       }),
-      signal: AbortSignal.timeout(options.timeoutMs ?? 50_000),
+      signal: AbortSignal.any([
+        AbortSignal.timeout(options.timeoutMs ?? 50_000),
+        ...(options.signal ? [options.signal] : []),
+      ]),
       cache: "no-store",
     });
   } catch (error) {

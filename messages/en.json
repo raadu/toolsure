@@ -279,9 +279,86 @@
     },
     "report": {
       "title": "Your risk report",
-      "body": "The report is built in the next step. Your choices are kept in this browser tab until you close it.",
-      "tools": "Chosen tools",
-      "back": "Back to tools"
+      "intro": "An assessment of the chosen AI tools against your filtered policy, EU rules, recorded AI incidents and known security flaws.",
+      "loading": {
+        "title": "Preparing the report …",
+        "steps": [
+          "Collecting EU rules and AI incidents …",
+          "Looking up known security flaws …",
+          "The AI compares the tools with your policy …",
+          "Checking the sources …"
+        ],
+        "note": "This usually takes 5–15 seconds."
+      },
+      "errors": {
+        "busy": "The service is busy right now. We will try again in {seconds} seconds.",
+        "timeout": "The report took too long. Please try again.",
+        "notConfigured": "The AI service is not configured (missing API key).",
+        "aiError": "Something went wrong while preparing the report. Please try again.",
+        "network": "Could not reach the server. Check your connection and try again.",
+        "retry": "Try again"
+      },
+      "overall": "Overall risk level",
+      "generated": "Created {date}",
+      "levels": {
+        "high": "High risk",
+        "medium": "Medium risk",
+        "low": "Low risk"
+      },
+      "topActions": "Most important actions",
+      "verdict": "Assessment",
+      "risks": "Risks",
+      "actions": "What to do",
+      "alternatives": "Safer alternatives",
+      "policyQuote": "From your policy",
+      "sourcesLabel": "Sources",
+      "categories": {
+        "data-protection": "Data protection",
+        "data-transfer": "Data transfer",
+        "security": "Security",
+        "ai-act": "AI Act",
+        "company-policy": "Your policy",
+        "reliability": "Reliability"
+      },
+      "laws": {
+        "gdpr": "GDPR",
+        "ai-act": "AI Act",
+        "nis2": "NIS2",
+        "non-eu": "Non-EU law"
+      },
+      "incidentsToggle": "Recorded AI incidents ({count})",
+      "cves": {
+        "heading": "Known security flaws ({count})",
+        "intro": "From NIST's National Vulnerability Database (NVD), for the vendor's own software. Most are fixed in later versions.",
+        "none": "No known security flaws were found for the vendor's own software. This does not mean the tool is safe.",
+        "failed": "The vulnerability database could not be reached right now.",
+        "unrated": "Not rated",
+        "severity": {
+          "CRITICAL": "Critical",
+          "HIGH": "High",
+          "MEDIUM": "Medium",
+          "LOW": "Low"
+        }
+      },
+      "rules": {
+        "heading": "EU rules this report is based on",
+        "applies": "Applies since {date}",
+        "appliesFrom": "Applies from {date}",
+        "open": "Read the legal text"
+      },
+      "notes": {
+        "policyTrimmed": "Your policy was long, so the AI received the parts about AI, data, security and suppliers.",
+        "removed": "{count} references to sources the AI had not been given were removed automatically.",
+        "missing": "The report has no assessment for: {tools}. Create the report again to include them."
+      },
+      "disclaimer": "ToolSure gives guidance, not legal advice. Always confirm important decisions with your data protection officer or legal advisor.",
+      "nvdNotice": "This product uses data from the NVD API but is not endorsed or certified by the NVD.",
+      "print": "Print or save as PDF",
+      "copy": "Copy as text",
+      "copied": "Report copied",
+      "regenerate": "Create the report again",
+      "back": "Back to tools",
+      "otherLanguage": "This report was created in another language."
     }
   },
   "notFound": {

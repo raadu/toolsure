@@ -12,7 +12,7 @@ export function SiteHeader({ locale, dict }: { locale: Locale; dict: Dictionary 
   const home = `/${locale}`;
 
   return (
-    <header className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur supports-backdrop-filter:bg-background/75">
+    <header className="sticky top-0 print:hidden z-40 border-b bg-background/90 backdrop-blur supports-backdrop-filter:bg-background/75">
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
         <Link
           href={home}

@@ -279,9 +279,86 @@
     },
     "report": {
       "title": "Er riskrapport",
-      "body": "Rapporten byggs i nästa steg. Dina val är sparade i den här fliken tills du stänger den.",
-      "tools": "Valda verktyg",
-      "back": "Tillbaka till verktygen"
+      "intro": "Bedömning av de valda AI-verktygen mot er filtrerade policy, EU:s regler, registrerade AI-incidenter och kända säkerhetsbrister.",
+      "loading": {
+        "title": "Rapporten tas fram …",
+        "steps": [
+          "Hämtar EU-regler och AI-incidenter …",
+          "Söker kända säkerhetsbrister …",
+          "AI:n jämför verktygen med er policy …",
+          "Kontrollerar källhänvisningarna …"
+        ],
+        "note": "Det brukar ta 5–15 sekunder."
+      },
+      "errors": {
+        "busy": "Tjänsten är upptagen just nu. Vi försöker igen om {seconds} sekunder.",
+        "timeout": "Det tog för lång tid att ta fram rapporten. Försök igen.",
+        "notConfigured": "AI-tjänsten är inte konfigurerad (API-nyckel saknas).",
+        "aiError": "Något gick fel när rapporten skulle tas fram. Försök igen.",
+        "network": "Kunde inte nå servern. Kontrollera anslutningen och försök igen.",
+        "retry": "Försök igen"
+      },
+      "overall": "Samlad risknivå",
+      "generated": "Skapad {date}",
+      "levels": {
+        "high": "Hög risk",
+        "medium": "Medelhög risk",
+        "low": "Låg risk"
+      },
+      "topActions": "Viktigaste åtgärderna",
+      "verdict": "Bedömning",
+      "risks": "Risker",
+      "actions": "Gör så här",
+      "alternatives": "Säkrare alternativ",
+      "policyQuote": "Ur er policy",
+      "sourcesLabel": "Källor",
+      "categories": {
+        "data-protection": "Dataskydd",
+        "data-transfer": "Överföring av data",
+        "security": "Säkerhet",
+        "ai-act": "AI-förordningen",
+        "company-policy": "Er policy",
+        "reliability": "Tillförlitlighet"
+      },
+      "laws": {
+        "gdpr": "GDPR",
+        "ai-act": "AI-förordningen",
+        "nis2": "NIS2",
+        "non-eu": "Lag utanför EU"
+      },
+      "incidentsToggle": "Registrerade AI-incidenter ({count})",
+      "cves": {
+        "heading": "Kända säkerhetsbrister ({count})",
+        "intro": "Från NIST:s sårbarhetsdatabas (NVD), för leverantörens egen programvara. De flesta är åtgärdade i senare versioner.",
+        "none": "Inga kända säkerhetsbrister hittades för leverantörens egen programvara. Det betyder inte att verktyget är säkert.",
+        "failed": "Sårbarhetsdatabasen kunde inte nås just nu.",
+        "unrated": "Ej klassad",
+        "severity": {
+          "CRITICAL": "Kritisk",
+          "HIGH": "Hög",
+          "MEDIUM": "Medel",
+          "LOW": "Låg"
+        }
+      },
+      "rules": {
+        "heading": "EU-regler som rapporten bygger på",
+        "applies": "Gäller sedan {date}",
+        "appliesFrom": "Gäller från {date}",
+        "open": "Läs regeltexten"
+      },
+      "notes": {
+        "policyTrimmed": "Policyn var lång, så AI:n fick de delar som rör AI, data, säkerhet och leverantörer.",
+        "removed": "{count} källhänvisningar som AI:n inte hade fått togs bort automatiskt.",
+        "missing": "Rapporten saknar bedömning för: {tools}. Skapa rapporten igen för att få med dem."
+      },
+      "disclaimer": "ToolSure ger vägledning, inte juridisk rådgivning. Stäm av viktiga beslut med ert dataskyddsombud eller en jurist.",
+      "nvdNotice": "Den här tjänsten använder data från NVD:s API men är inte godkänd eller certifierad av NVD.",
+      "print": "Skriv ut eller spara som PDF",
+      "copy": "Kopiera som text",
+      "copied": "Rapporten är kopierad",
+      "regenerate": "Skapa rapporten igen",
+      "back": "Tillbaka till verktygen",
+      "otherLanguage": "Rapporten skapades på ett annat språk."
     }
   },
   "notFound": {

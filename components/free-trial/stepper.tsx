@@ -21,7 +21,7 @@ export function Stepper({
   const currentIndex = STEPS.indexOf(current);
 
   return (
-    <nav aria-label={t.label}>
+    <nav aria-label={t.label} className="print:hidden">
       <ol className="grid grid-cols-4 gap-2">
         {STEPS.map((step, i) => {
           const done = i < currentIndex;

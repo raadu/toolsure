@@ -1,9 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useRef } from "react";
-import { ArrowLeft, Construction, RotateCcw } from "lucide-react";
+import { useCallback, useEffect, useMemo, useRef } from "react";
 import { toolById } from "@/data/tools";
-import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useSessionState } from "@/hooks/use-session-state";
 import { useI18n } from "@/i18n/provider";
@@ -20,7 +18,8 @@ import {
 import type { Finding } from "@/lib/redact/types";
 import { ReviewStep } from "./review-step";
 import { type Step, Stepper } from "./stepper";
-import { ToolIcon, ToolsStep } from "./tools-step";
+import { ReportStep, type StoredReport } from "./report-step";
+import { ToolsStep } from "./tools-step";
 import { type LoadedDoc, UploadStep } from "./upload-step";
 
 type TrialState = {
@@ -35,6 +34,8 @@ type TrialState = {
   consent: boolean;
   /** Ids of the AI tools the company uses (see data/tools.ts). */
   tools: string[];
+  /** The last report, so a reload or language switch does not ask the AI again. */
+  report: StoredReport | null;
 };
 
 const INITIAL: TrialState = {
@@ -46,6 +47,7 @@ const INITIAL: TrialState = {
   strict: false,
   consent: false,
   tools: [],
+  report: null,
 };
 
 const STORAGE_KEY = "toolsure:free-trial:v1";
@@ -92,6 +94,10 @@ export function FreeTrialWizard() {
   }, [state.step, ready]);
 
   const goTo = (step: Step) => setState((s) => ({ ...s, step }));
+  const storeReport = useCallback(
+    (report: StoredReport) => setState((s) => ({ ...s, report })),
+    [setState],
+  );
 
   /** Any change to what is hidden asks for consent again. */
   const updateRedactions = (change: (s: TrialState) => Partial<TrialState>) =>
@@ -141,7 +147,7 @@ export function FreeTrialWizard() {
         ? { title: t.review.title, intro: t.review.intro }
         : state.step === "tools"
           ? { title: t.tools.title, intro: t.tools.intro }
-          : { title: t.report.title, intro: "" };
+          : { title: t.report.title, intro: t.report.intro };
 
   // Ignores ids saved before the tool list changed.
   const chosenTools = state.tools.flatMap((id) => toolById(id) ?? []);
@@ -210,33 +216,14 @@ export function FreeTrialWizard() {
       )}
 
       {state.step === "report" && (
-        <div className="flex flex-col items-start gap-6 rounded-2xl border bg-card p-6 sm:p-8">
-          <span className="flex size-14 items-center justify-center rounded-2xl bg-accent text-primary">
-            <Construction aria-hidden="true" className="size-7" />
-          </span>
-          <p className="max-w-2xl text-lg text-muted-foreground">{t.report.body}</p>
-          <div className="flex flex-col gap-3">
-            <h2 className="text-lg font-semibold">{t.report.tools}</h2>
-            <ul className="flex flex-wrap gap-3">
-              {chosenTools.map((tool) => (
-                <li key={tool.id} className="flex items-center gap-3 rounded-xl border bg-background py-2 pr-4 pl-2">
-                  <ToolIcon tool={tool} className="size-10 p-1.5" />
-                  <span className="font-medium">{tool.name}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="flex flex-col gap-3 sm:flex-row">
-            <Button variant="outline" size="lg" onClick={() => goTo("tools")}>
-              <ArrowLeft aria-hidden="true" data-icon="inline-start" />
-              {t.report.back}
-            </Button>
-            <Button variant="ghost" size="lg" onClick={reset}>
-              <RotateCcw aria-hidden="true" data-icon="inline-start" />
-              {t.review.startOver}
-            </Button>
-          </div>
-        </div>
+        <ReportStep
+          policyText={sentText}
+          toolIds={chosenTools.map((tool) => tool.id)}
+          stored={state.report}
+          onStored={storeReport}
+          onBack={() => goTo("tools")}
+          onStartOver={reset}
+        />
       )}
     </div>
   );
