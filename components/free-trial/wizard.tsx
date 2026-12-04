@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef } from "react";
 import { ArrowLeft, Construction, RotateCcw } from "lucide-react";
+import { toolById } from "@/data/tools";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useSessionState } from "@/hooks/use-session-state";
@@ -19,6 +20,7 @@ import {
 import type { Finding } from "@/lib/redact/types";
 import { ReviewStep } from "./review-step";
 import { type Step, Stepper } from "./stepper";
+import { ToolIcon, ToolsStep } from "./tools-step";
 import { type LoadedDoc, UploadStep } from "./upload-step";
 
 type TrialState = {
@@ -31,6 +33,8 @@ type TrialState = {
   terms: string[];
   strict: boolean;
   consent: boolean;
+  /** Ids of the AI tools the company uses (see data/tools.ts). */
+  tools: string[];
 };
 
 const INITIAL: TrialState = {
@@ -41,6 +45,7 @@ const INITIAL: TrialState = {
   terms: [],
   strict: false,
   consent: false,
+  tools: [],
 };
 
 const STORAGE_KEY = "toolsure:free-trial:v1";
@@ -134,14 +139,19 @@ export function FreeTrialWizard() {
       ? { title: t.title, intro: t.intro }
       : state.step === "review"
         ? { title: t.review.title, intro: t.review.intro }
-        : { title: t.tools.title, intro: "" };
+        : state.step === "tools"
+          ? { title: t.tools.title, intro: t.tools.intro }
+          : { title: t.report.title, intro: "" };
+
+  const chosenTools = state.tools.flatMap((id) => toolById(id) ?? []);
 
   return (
     <div className="flex flex-col gap-10">
       <Stepper
         current={state.step}
         canGoTo={(step) =>
-          step === "upload" || (step === "review" && !!state.doc) || (step === "tools" && state.consent)
+          step === "upload" || (step === "review" && !!state.doc) || (step === "tools" && state.consent) ||
+          (step === "report" && state.consent && chosenTools.length > 0)
         }
         onGoTo={goTo}
       />
@@ -189,15 +199,36 @@ export function FreeTrialWizard() {
       )}
 
       {state.step === "tools" && (
-        <div className="flex flex-col items-start gap-6 rounded-2xl border bg-card p-8">
+        <ToolsStep
+          selected={state.tools}
+          onChange={(tools) => setState((s) => ({ ...s, tools }))}
+          onBack={() => goTo("review")}
+          onNext={() => goTo("report")}
+          onStartOver={reset}
+        />
+      )}
+
+      {state.step === "report" && (
+        <div className="flex flex-col items-start gap-6 rounded-2xl border bg-card p-6 sm:p-8">
           <span className="flex size-14 items-center justify-center rounded-2xl bg-accent text-primary">
             <Construction aria-hidden="true" className="size-7" />
           </span>
-          <p className="max-w-2xl text-lg text-muted-foreground">{t.tools.body}</p>
-          <div className="flex flex-wrap gap-3">
-            <Button variant="outline" size="lg" onClick={() => goTo("review")}>
+          <p className="max-w-2xl text-lg text-muted-foreground">{t.report.body}</p>
+          <div className="flex flex-col gap-3">
+            <h2 className="text-lg font-semibold">{t.report.tools}</h2>
+            <ul className="flex flex-wrap gap-3">
+              {chosenTools.map((tool) => (
+                <li key={tool.id} className="flex items-center gap-3 rounded-xl border bg-background py-2 pr-4 pl-2">
+                  <ToolIcon tool={tool} className="size-10 p-1.5" />
+                  <span className="font-medium">{tool.name}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <Button variant="outline" size="lg" onClick={() => goTo("tools")}>
               <ArrowLeft aria-hidden="true" data-icon="inline-start" />
-              {t.tools.back}
+              {t.report.back}
             </Button>
             <Button variant="ghost" size="lg" onClick={reset}>
               <RotateCcw aria-hidden="true" data-icon="inline-start" />

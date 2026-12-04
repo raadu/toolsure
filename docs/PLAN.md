@@ -46,7 +46,7 @@ A progress stepper sits at the top, with Back/Next at the bottom (sticky on mobi
 - Clear statement: "Only the redacted text below will be sent to the AI."
 - Long documents are trimmed to the token budget (see §5), and the UI says so.
 
-**Step 3: Select tools**
+**Step 3: Select tools** (first demo: six tools as icon cards, see §8 step 4; the rest below comes later)
 - A searchable grid of AI tool cards from a curated catalog (logo initial, name, vendor, category chip). Multi-select uses checkboxes, with a filter by category (Chat assistants, Coding, Meetings/Transcription, Writing, Image, Agents).
 - For each selected tool, an optional "How do you use it?" field and a plan dropdown (Free / Pro / Team / Enterprise). Plan changes risk a lot: ChatGPT Free and ChatGPT Enterprise are very different.
 - "+ Add a tool not on the list" for free-text entry.
@@ -214,7 +214,7 @@ toolsure/
 2. **Landing page (≈1.5 h)**: a scrolling product page with a hero and a "Try it for free" button (links to `/free-trial`), who it is for and why, benefits and how it works, and the team. Fonts: Atkinson Hyperlegible Next for body text, Familjen Grotesk for headings. `/free-trial` is a placeholder until the trial flow is designed.
 3. **Free trial: upload and review (PDF only) ✅**: a wide upload button, Next step, and a note on what comes next. The PDF is read in the browser with `unpdf` (pdf.js). The sensitive-data engine is in `lib/redact/` (layers 1–3 + strict mode). The review screen has clickable marks, select-to-hide, words to always hide, a strict switch, a "what will be sent" view and consent. State is kept in sessionStorage. It is tested against the demo policies in `/demo`. Word/TXT/paste come later.
 3b. **Redaction**: done as part of step 3.
-4. **Tool catalog and selection (≈1 h)**: `tools.json`, a searchable grid, and plan/usage inputs.
+4. **Tool selection ✅**: six common AI tools in `data/tools.ts`, shown as selectable cards with icon and name: ChatGPT, Microsoft Copilot, Google Gemini and Claude (US), plus DeepSeek and Qwen (China). At least one must be picked. The choice is kept in sessionStorage, and step 4 of the wizard is a "coming soon" report placeholder that lists the chosen tools. Icons are from LobeHub Icons (MIT), see `public/tools/LICENSE.txt`. The search, categories, plan dropdown and "add your own tool" come later, together with the tool facts for the risk analysis.
 5. **Knowledge base (≈1.5 h)**: curate `regulations.json` and `incidents.json` with sources, plus the NVD lookup with cache and fallback. *This can run in parallel if a teammate takes it.*
 6. **AI route (≈1.5 h)**: grounded prompt, Groq call, zod validation and retry, citation verification, error handling.
 7. **Report UI (≈1.5 h)**: summary, per-tool cards, incidents, regulation chips, print CSS, copy-as-Markdown.

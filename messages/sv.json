@@ -269,8 +269,19 @@
     },
     "tools": {
       "title": "Välj AI-verktyg som ert företag använder",
-      "body": "Det här steget byggs härnäst. Din filtrerade policy är sparad i den här fliken tills du stänger den.",
+      "intro": "Välj de AI-verktyg som används i ert företag. Du kan välja flera.",
+      "legend": "AI-verktyg",
+      "selected": "{count} valda",
+      "noneSelected": "Välj minst ett verktyg för att fortsätta.",
+      "next": "Nästa steg",
+      "nextInfo": "I nästa steg analyseras de valda verktygen mot er filtrerade policy och EU:s regler, och du får en rapport med risker och säkrare alternativ.",
       "back": "Tillbaka till granskningen"
+    },
+    "report": {
+      "title": "Er riskrapport",
+      "body": "Rapporten byggs i nästa steg. Dina val är sparade i den här fliken tills du stänger den.",
+      "tools": "Valda verktyg",
+      "back": "Tillbaka till verktygen"
     }
   },
   "notFound": {
