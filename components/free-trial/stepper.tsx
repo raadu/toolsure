@@ -11,10 +11,13 @@ export function Stepper({
   current,
   canGoTo,
   onGoTo,
+  allDone = false,
 }: {
   current: Step;
   canGoTo: (step: Step) => boolean;
   onGoTo: (step: Step) => void;
+  /** The check is finished: every step shows as done. */
+  allDone?: boolean;
 }) {
   const { dict } = useI18n();
   const t = dict.freeTrial.steps;
@@ -24,7 +27,7 @@ export function Stepper({
     <nav aria-label={t.label} className="print:hidden">
       <ol className="grid grid-cols-4 gap-2">
         {STEPS.map((step, i) => {
-          const done = i < currentIndex;
+          const done = allDone || i < currentIndex;
           const active = i === currentIndex;
           const clickable = !active && canGoTo(step);
           const content = (
@@ -32,13 +35,13 @@ export function Stepper({
               <span
                 aria-hidden="true"
                 className={cn(
-                  "flex size-8 shrink-0 items-center justify-center rounded-full border-2 text-sm font-bold",
-                  active && "border-primary bg-primary text-primary-foreground",
-                  done && "border-primary bg-accent text-primary",
+                  "flex size-7 shrink-0 items-center justify-center rounded-full border text-xs font-semibold tabular-nums",
+                  active && !done && "border-primary bg-primary text-primary-foreground",
+                  done && "border-primary/40 text-primary",
                   !active && !done && "border-border text-muted-foreground",
                 )}
               >
-                {done ? <Check className="size-4" /> : i + 1}
+                {done ? <Check className="size-3.5" /> : i + 1}
               </span>
               <span
                 className={cn(
@@ -56,7 +59,7 @@ export function Stepper({
             <li key={step} aria-current={active ? "step" : undefined} className="relative">
               <div
                 aria-hidden="true"
-                className={cn("mb-3 h-1 rounded-full", i <= currentIndex ? "bg-primary" : "bg-border")}
+                className={cn("mb-3 h-0.5 rounded-full", i <= currentIndex ? "bg-primary" : "bg-border")}
               />
               {clickable ? (
                 <button

@@ -25,16 +25,15 @@
   },
   "home": {
     "hero": {
-      "eyebrow": "AI-säkerhet för tjänsteföretag",
+      "eyebrow": "AI-säkerhet för EU-företag",
       "title": "Vet ni om era AI-verktyg är säkra?",
       "subtitle": "ToolSure granskar de AI-verktyg ni använder mot EU:s regler och er egen policy. På några minuter får ni en tydlig riskrapport – och säkrare alternativ.",
       "cta": "Testa gratis",
       "ctaNote": "Inget konto. Ingen installation.",
-      "scrollHint": "Läs mer",
       "preview": {
         "label": "Exempel på en riskrapport",
         "title": "Riskrapport",
-        "hidden": "14 känsliga uppgifter dolda innan analys",
+        "hidden": "14 känsliga uppgifter från företagets data dolda före analysen",
         "rows": [
           {
             "tool": "DeepSeek (gratisversion)",
@@ -150,11 +149,15 @@
           "text": "Inget konto och ingen installation. Fungerar på svenska och engelska, på dator och mobil."
         }
       ],
+      "example": {
+        "label": "Det här skickas till AI:n",
+        "text": "Kontakta IT-chefen på [EMAIL_1] eller [PHONE_1]. AI-budgeten för 2027 är [AMOUNT_1]."
+      },
       "steps": {
         "title": "Så enkelt är det",
         "items": [
           {
-            "title": "Ladda upp er policy",
+            "title": "Ladda upp företagets policydokument",
             "text": "En PDF, max 10 MB. Läses bara i din webbläsare."
           },
           {
@@ -162,7 +165,7 @@
             "text": "Känsliga uppgifter döljs automatiskt."
           },
           {
-            "title": "Välj era AI-verktyg",
+            "title": "Välj AI-verktygen som företaget använder",
             "text": "Från en färdig lista."
           },
           {
@@ -356,9 +359,10 @@
       "print": "Skriv ut eller spara som PDF",
       "copy": "Kopiera som text",
       "copied": "Rapporten är kopierad",
-      "regenerate": "Skapa rapporten igen",
       "back": "Tillbaka till verktygen",
-      "otherLanguage": "Rapporten skapades på ett annat språk."
+      "otherLanguage": "Rapporten skapades på engelska. Gör en ny kontroll om du vill ha den på svenska.",
+      "cleared": "Din fil och den filtrerade texten har tagits bort från webbläsaren. Bara rapporten finns kvar tills du stänger fliken.",
+      "newCheck": "Gör en ny kontroll"
     }
   },
   "notFound": {

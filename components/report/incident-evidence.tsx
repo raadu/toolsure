@@ -96,6 +96,7 @@ export function IncidentEvidence({
       <div>
         <Heading id={titleId} className="font-heading text-xl font-semibold">
           {dict.heading}
+          {providerName && <span className="sr-only"> ({providerName})</span>}
         </Heading>
         <p className="mt-1 text-sm text-muted-foreground">{dict.intro}</p>
       </div>
@@ -190,7 +191,7 @@ export function IncidentEvidence({
                       href={incident.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={fill(dict.sourceAriaLabel, { id: String(incident.id) })}
+                      aria-label={`${dict.source}: ${fill(dict.sourceAriaLabel, { id: String(incident.id) })}`}
                       className={cn(linkClass, "inline-flex min-h-11 w-fit items-center gap-1.5")}
                     >
                       {dict.source}

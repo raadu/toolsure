@@ -1,5 +1,6 @@
 import { cn } from "@/lib/utils";
 
+/** Left-aligned section heading with a quiet label above it. */
 export function SectionHeading({
   id,
   eyebrow,
@@ -14,9 +15,9 @@ export function SectionHeading({
   className?: string;
 }) {
   return (
-    <div className={cn("mx-auto max-w-2xl text-center", className)}>
-      <p className="text-sm font-semibold tracking-wide text-primary uppercase">{eyebrow}</p>
-      <h2 id={id} className="mt-3 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+    <div className={cn("max-w-2xl", className)}>
+      <p className="text-sm font-medium text-muted-foreground">{eyebrow}</p>
+      <h2 id={id} className="mt-2 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
         {title}
       </h2>
       {intro && <p className="mt-4 text-lg text-pretty text-muted-foreground">{intro}</p>}

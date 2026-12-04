@@ -23,7 +23,7 @@ export function LanguageSwitcher() {
 
   return (
     <nav aria-label={dict.language.label}>
-      <ul className="flex rounded-lg border bg-muted p-0.5">
+      <ul className="flex h-10 rounded-lg border bg-muted p-0.5">
         {locales.map((locale) => {
           const active = locale === current;
           return (
@@ -35,7 +35,7 @@ export function LanguageSwitcher() {
                 aria-current={active ? "true" : undefined}
                 onClick={() => rememberLocale(locale)}
                 className={cn(
-                  "flex h-10 min-w-11 items-center justify-center rounded-md px-3 text-sm font-medium uppercase transition-colors",
+                  "flex h-full min-w-10 items-center justify-center rounded-md px-3 text-sm font-medium uppercase transition-colors",
                   "outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
                   active
                     ? "bg-background text-foreground shadow-sm"

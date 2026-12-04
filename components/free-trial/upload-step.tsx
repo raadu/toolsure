@@ -81,13 +81,13 @@ export function UploadStep({
             handleFile(e.dataTransfer.files?.[0]);
           }}
           className={cn(
-            "group flex min-h-56 w-full flex-col items-center justify-center gap-4 rounded-2xl border-2 border-dashed px-6 py-10 text-center transition-colors outline-none",
+            "group flex min-h-56 w-full flex-col items-center justify-center gap-4 rounded-xl border-2 border-dashed px-6 py-10 text-center transition-colors outline-none",
             "focus-visible:border-primary focus-visible:ring-4 focus-visible:ring-ring/40",
             dragging ? "border-primary bg-accent" : "border-input bg-card hover:border-primary hover:bg-accent/50",
             reading && "cursor-wait opacity-80",
           )}
         >
-          <span className="flex size-16 items-center justify-center rounded-2xl bg-primary text-primary-foreground shadow-lg shadow-primary/20 transition-transform group-hover:-translate-y-0.5">
+          <span className="flex size-14 items-center justify-center rounded-xl bg-primary text-primary-foreground transition-transform group-hover:-translate-y-0.5">
             {reading ? (
               <Loader2 aria-hidden="true" className="size-8 motion-safe:animate-spin" />
             ) : (
@@ -157,7 +157,7 @@ function FileCard({ doc, hiddenCount, onRemove }: { doc: LoadedDoc; hiddenCount:
   const { dict } = useI18n();
   const t = dict.freeTrial.upload;
   return (
-    <div className="flex items-start gap-4 rounded-2xl border-2 border-primary/30 bg-card p-5">
+    <div className="flex items-start gap-4 rounded-xl border bg-card p-5">
       <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-accent text-primary">
         <FileText aria-hidden="true" className="size-6" />
       </span>

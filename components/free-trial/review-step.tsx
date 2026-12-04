@@ -99,7 +99,7 @@ export function ReviewStep(props: Props) {
             <pre
               aria-label={t.sentLabel}
               tabIndex={0}
-              className="max-h-[70vh] overflow-auto rounded-2xl border bg-muted/50 p-5 font-mono text-sm leading-7 whitespace-pre-wrap outline-none focus-visible:ring-3 focus-visible:ring-ring/50 sm:p-7"
+              className="max-h-[70vh] overflow-auto rounded-xl border bg-muted/50 p-5 font-mono text-sm leading-7 whitespace-pre-wrap outline-none focus-visible:ring-3 focus-visible:ring-ring/50 sm:p-7"
             >
               {props.sentText}
             </pre>
@@ -128,7 +128,7 @@ export function ReviewStep(props: Props) {
       </div>
 
       {/* Consent */}
-      <div className="flex flex-col gap-5 rounded-2xl border-2 border-primary/30 bg-accent/40 p-5 sm:p-6">
+      <div className="flex flex-col gap-5 rounded-xl border bg-muted/40 p-5 sm:p-6">
         <div className="flex items-start gap-3">
           <Checkbox
             id={ids.consent}

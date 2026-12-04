@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, Copy, LoaderCircle, Printer, RefreshCw, RotateCcw, TriangleAlert } from "lucide-react";
+import { ArrowLeft, Copy, LoaderCircle, Printer, RefreshCw, RotateCcw, ShieldCheck, TriangleAlert } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { reportToText } from "@/components/report/report-text";
@@ -44,7 +44,8 @@ export function ReportStep({
   const { dict, locale } = useI18n();
   const t = dict.freeTrial.report;
   const key = reportKey(policyText, toolIds);
-  const current = stored?.key === key ? stored : null;
+  // A stored report is final: the policy it was made from has been deleted.
+  const current = stored;
 
   const [loading, setLoading] = useState(!current);
   const [error, setError] = useState<ErrorState | null>(null);
@@ -142,20 +143,9 @@ export function ReportStep({
     }
   };
 
+  // Before the report exists the visitor can still go back and change things.
   const navigation = (
     <div className="flex flex-col gap-3 print:hidden sm:flex-row sm:flex-wrap sm:items-center">
-      {current && !loading && (
-        <>
-          <Button size="lg" onClick={print}>
-            <Printer aria-hidden="true" data-icon="inline-start" />
-            {t.print}
-          </Button>
-          <Button size="lg" variant="outline" onClick={copy}>
-            <Copy aria-hidden="true" data-icon="inline-start" />
-            {t.copy}
-          </Button>
-        </>
-      )}
       <Button size="lg" variant="outline" onClick={onBack}>
         <ArrowLeft aria-hidden="true" data-icon="inline-start" />
         {t.back}
@@ -167,10 +157,34 @@ export function ReportStep({
     </div>
   );
 
+  // After it exists, the only way on is a new check.
+  const finishedActions = (
+    <div className="flex flex-col gap-4 border-t pt-6 print:hidden">
+      <p className="flex gap-2 text-sm text-muted-foreground">
+        <ShieldCheck aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
+        {t.cleared}
+      </p>
+      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+        <Button size="lg" onClick={print}>
+          <Printer aria-hidden="true" data-icon="inline-start" />
+          {t.print}
+        </Button>
+        <Button size="lg" variant="outline" onClick={copy}>
+          <Copy aria-hidden="true" data-icon="inline-start" />
+          {t.copy}
+        </Button>
+        <Button size="lg" variant="outline" className="sm:ml-auto" onClick={onStartOver}>
+          <RotateCcw aria-hidden="true" data-icon="inline-start" />
+          {t.newCheck}
+        </Button>
+      </div>
+    </div>
+  );
+
   if (loading) {
     return (
       <div className="flex flex-col gap-6">
-        <div role="status" aria-live="polite" className="flex items-start gap-3 rounded-2xl border bg-card p-5">
+        <div role="status" aria-live="polite" className="flex items-start gap-3 rounded-xl border bg-card p-5">
           <LoaderCircle aria-hidden="true" className="mt-0.5 size-6 shrink-0 animate-spin text-primary motion-reduce:animate-none" />
           <div>
             <p className="font-semibold">{t.loading.title}</p>
@@ -179,8 +193,8 @@ export function ReportStep({
           </div>
         </div>
         <div aria-hidden="true" className="flex flex-col gap-4">
-          <Skeleton className="h-44 w-full rounded-2xl" />
-          <Skeleton className="h-72 w-full rounded-2xl" />
+          <Skeleton className="h-44 w-full rounded-xl" />
+          <Skeleton className="h-72 w-full rounded-xl" />
         </div>
         {navigation}
       </div>
@@ -200,7 +214,7 @@ export function ReportStep({
               : t.errors.aiError;
     return (
       <div className="flex flex-col gap-6">
-        <div role="alert" className="flex flex-col gap-4 rounded-2xl border border-risk-medium/30 bg-risk-medium-bg p-5">
+        <div role="alert" className="flex flex-col gap-4 rounded-xl border border-risk-medium/30 bg-risk-medium-bg p-5">
           <p className="flex gap-2 font-medium">
             <TriangleAlert aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-risk-medium" />
             {message}
@@ -220,16 +234,10 @@ export function ReportStep({
   return (
     <div ref={reportRef} className="flex flex-col gap-8">
       {current.locale !== locale && (
-        <div className="flex flex-col gap-3 rounded-xl bg-muted/60 p-4 print:hidden sm:flex-row sm:items-center">
-          <p className="flex-1">{t.otherLanguage}</p>
-          <Button variant="outline" onClick={() => void run()}>
-            <RefreshCw aria-hidden="true" data-icon="inline-start" />
-            {t.regenerate}
-          </Button>
-        </div>
+        <p className="rounded-xl border p-4 print:hidden">{t.otherLanguage}</p>
       )}
       <ReportView result={current.result} />
-      {navigation}
+      {finishedActions}
     </div>
   );
 }

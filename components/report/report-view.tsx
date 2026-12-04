@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDown, ExternalLink, Info, ListChecks, Quote, ShieldAlert, Sparkles } from "lucide-react";
+import { ChevronDown, ExternalLink, Info } from "lucide-react";
 import type { ReactNode } from "react";
 import { IncidentEvidence } from "@/components/report/incident-evidence";
 import { RiskBadge, severityLevel } from "@/components/report/risk-badge";
@@ -47,10 +47,10 @@ export function ReportView({ result }: { result: AnalyzeResult }) {
       {/* Summary */}
       <section
         aria-labelledby="report-summary"
-        className="flex flex-col gap-5 rounded-2xl border-2 border-primary/20 bg-card p-5 sm:p-8"
+        className="flex flex-col gap-5 rounded-xl border bg-card p-5 sm:p-8"
       >
         <div className="flex flex-col gap-3">
-          <h2 id="report-summary" className="text-sm font-semibold tracking-wide text-muted-foreground uppercase">
+          <h2 id="report-summary" className="text-sm font-medium text-muted-foreground">
             {t.overall}
           </h2>
           <RiskBadge level={report.summary.overallRisk} label={t.levels[report.summary.overallRisk]} size="lg" />
@@ -58,10 +58,7 @@ export function ReportView({ result }: { result: AnalyzeResult }) {
         </div>
         {report.summary.topActions.length > 0 && (
           <div>
-            <h3 className="flex items-center gap-2 font-semibold">
-              <ListChecks aria-hidden="true" className="size-5 text-primary" />
-              {t.topActions}
-            </h3>
+            <h3 className="font-semibold">{t.topActions}</h3>
             <ol className="mt-2 flex list-decimal flex-col gap-1.5 pl-6">
               {report.summary.topActions.map((action) => (
                 <li key={action}>{action}</li>
@@ -74,7 +71,7 @@ export function ReportView({ result }: { result: AnalyzeResult }) {
 
       {/* Notes about the data behind the report */}
       {(meta.policyTrimmed || meta.removedCitations > 0 || missing.length > 0) && (
-        <ul className="flex flex-col gap-2 rounded-xl bg-muted/60 p-4 text-sm" aria-label={t.sourcesLabel}>
+        <ul className="flex flex-col gap-2 rounded-xl border p-4 text-sm" aria-label={t.sourcesLabel}>
           {meta.policyTrimmed && <Note>{t.notes.policyTrimmed}</Note>}
           {meta.removedCitations > 0 && <Note>{fmt(t.notes.removed, { count: meta.removedCitations })}</Note>}
           {missing.length > 0 && <Note>{fmt(t.notes.missing, { tools: missing.join(", ") })}</Note>}
@@ -98,7 +95,7 @@ export function ReportView({ result }: { result: AnalyzeResult }) {
         </h2>
         <ul className="grid gap-3 sm:grid-cols-2">
           {sources.regulations.map((rule) => (
-            <li key={rule.id} className="flex flex-col gap-1 rounded-xl border bg-card p-4 text-sm">
+            <li key={rule.id} className="flex flex-col gap-1 rounded-lg border p-4 text-sm">
               <span className="font-semibold">{ruleLabel(rule, t.laws)}</span>
               <span>{rule.title}</span>
               <span className="text-muted-foreground">
@@ -128,7 +125,7 @@ export function ReportView({ result }: { result: AnalyzeResult }) {
 function Note({ children }: { children: ReactNode }) {
   return (
     <li className="flex gap-2">
-      <Info aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-primary" />
+      <Info aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
       <span>{children}</span>
     </li>
   );
@@ -147,7 +144,13 @@ function ToolCard({ tool, result, day }: { tool: ToolAssessment; result: Analyze
   const headingId = `tool-${tool.toolId}`;
 
   return (
-    <article aria-labelledby={headingId} className="flex flex-col gap-6 rounded-2xl border bg-card p-5 break-inside-avoid-page sm:p-8">
+    <article
+      aria-labelledby={headingId}
+      className={cn(
+        "flex flex-col gap-6 rounded-xl border bg-card p-5 break-inside-avoid-page sm:p-8",
+        tool.riskLevel === "high" && "border-risk-high/35",
+      )}
+    >
       <header className="flex flex-wrap items-center gap-4">
         {info && <ToolIcon tool={info} />}
         <div className="flex min-w-0 flex-1 flex-col">
@@ -163,11 +166,8 @@ function ToolCard({ tool, result, day }: { tool: ToolAssessment; result: Analyze
 
       {tool.risks.length > 0 && (
         <section className="flex flex-col gap-3">
-          <h3 className="flex items-center gap-2 text-lg font-semibold">
-            <ShieldAlert aria-hidden="true" className="size-5 text-primary" />
-            {t.risks}
-          </h3>
-          <ul className="flex flex-col gap-3">
+          <h3 className="text-lg font-semibold">{t.risks}</h3>
+          <ul className="flex flex-col divide-y border-y">
             {tool.risks.map((risk, i) => (
               <RiskItem key={i} risk={risk} toolId={tool.toolId} result={result} />
             ))}
@@ -178,10 +178,7 @@ function ToolCard({ tool, result, day }: { tool: ToolAssessment; result: Analyze
       <div className="grid gap-6 md:grid-cols-2">
         {tool.actions.length > 0 && (
           <section>
-            <h3 className="flex items-center gap-2 text-lg font-semibold">
-              <ListChecks aria-hidden="true" className="size-5 text-primary" />
-              {t.actions}
-            </h3>
+            <h3 className="text-lg font-semibold">{t.actions}</h3>
             <ul className="mt-2 flex list-disc flex-col gap-1.5 pl-6">
               {tool.actions.map((a) => (
                 <li key={a}>{a}</li>
@@ -191,10 +188,7 @@ function ToolCard({ tool, result, day }: { tool: ToolAssessment; result: Analyze
         )}
         {tool.alternatives.length > 0 && (
           <section>
-            <h3 className="flex items-center gap-2 text-lg font-semibold">
-              <Sparkles aria-hidden="true" className="size-5 text-primary" />
-              {t.alternatives}
-            </h3>
+            <h3 className="text-lg font-semibold">{t.alternatives}</h3>
             <ul className="mt-2 flex flex-col gap-2">
               {tool.alternatives.map((alt) => (
                 <li key={alt.name}>
@@ -239,15 +233,14 @@ function RiskItem({ risk, toolId, result }: { risk: Risk; toolId: string; result
   const hasSources = rules.length + incidents.length + cves.length > 0;
 
   return (
-    <li className="flex flex-col gap-2 rounded-xl border bg-background p-4">
-      <span className="w-fit rounded-md bg-accent px-2 py-0.5 text-xs font-semibold text-accent-foreground">
+    <li className="flex flex-col gap-2 py-4">
+      <span className="w-fit text-xs font-semibold text-muted-foreground">
         {t.categories[risk.category]}
       </span>
       <h4 className="font-semibold">{risk.title}</h4>
       <p className="text-pretty text-muted-foreground">{risk.explanation}</p>
       {risk.policyQuote && (
-        <blockquote className="flex gap-2 border-l-4 border-primary/40 pl-3 text-sm">
-          <Quote aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-primary" />
+        <blockquote className="border-l-2 border-primary/50 pl-3 text-sm">
           <span>
             <span className="font-semibold">{t.policyQuote}: </span>”{risk.policyQuote}”
           </span>
@@ -284,7 +277,7 @@ function SourceChip({ href, title, children }: { href: string; title: string; ch
       target="_blank"
       rel="noopener noreferrer"
       title={title}
-      className="inline-flex min-h-8 max-w-full items-center gap-1 rounded-full border bg-card px-3 py-1 text-sm font-medium text-primary outline-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50"
+      className="inline-flex min-h-8 max-w-full items-center gap-1 rounded-md border bg-background px-2.5 py-1 text-sm font-medium text-primary outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50"
     >
       {children}
       <ExternalLink aria-hidden="true" className="size-3.5 shrink-0" />
