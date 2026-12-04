@@ -183,7 +183,8 @@
       "eyebrow": "Team",
       "title": "The people behind ToolSure",
       "linkedin": "LinkedIn profile of {name}",
-      "email": "Send an email to {name}"
+      "email": "Send an email to {name}",
+      "website": "Website of {name}"
     }
   },
   "freeTrial": {
