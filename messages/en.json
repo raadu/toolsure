@@ -36,8 +36,8 @@
         "title": "Risk report",
         "hidden": "14 sensitive details hidden before analysis",
         "rows": [
-          { "tool": "AI chat (free plan)", "risk": "high", "note": "May train on your data" },
-          { "tool": "Meeting assistant", "risk": "medium", "note": "Data stored outside the EU" },
+          { "tool": "DeepSeek (free plan)", "risk": "high", "note": "May train on your data" },
+          { "tool": "Meeting recording tool", "risk": "medium", "note": "Data stored outside the EU" },
           { "tool": "AI chat (business plan)", "risk": "low", "note": "EU storage and contract in place" }
         ],
         "risk": { "high": "High risk", "medium": "Medium risk", "low": "Low risk" },

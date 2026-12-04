@@ -36,8 +36,8 @@
         "title": "Riskrapport",
         "hidden": "14 känsliga uppgifter dolda innan analys",
         "rows": [
-          { "tool": "AI-chatt (gratisversion)", "risk": "high", "note": "Kan träna på era data" },
-          { "tool": "Mötesassistent", "risk": "medium", "note": "Data lagras utanför EU" },
+          { "tool": "DeepSeek (gratisversion)", "risk": "high", "note": "Kan träna på era data" },
+          { "tool": "Verktyg för mötesinspelning", "risk": "medium", "note": "Data lagras utanför EU" },
           { "tool": "AI-chatt (företagsversion)", "risk": "low", "note": "EU-lagring och avtal finns" }
         ],
         "risk": { "high": "Hög risk", "medium": "Medel risk", "low": "Låg risk" },
