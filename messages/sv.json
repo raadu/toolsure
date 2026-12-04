@@ -36,11 +36,27 @@
         "title": "Riskrapport",
         "hidden": "14 känsliga uppgifter dolda innan analys",
         "rows": [
-          { "tool": "DeepSeek (gratisversion)", "risk": "high", "note": "Kan träna på era data" },
-          { "tool": "Verktyg för mötesinspelning", "risk": "medium", "note": "Data lagras utanför EU" },
-          { "tool": "AI-chatt (företagsversion)", "risk": "low", "note": "EU-lagring och avtal finns" }
+          {
+            "tool": "DeepSeek (gratisversion)",
+            "risk": "high",
+            "note": "Kan träna på era data"
+          },
+          {
+            "tool": "Verktyg för mötesinspelning",
+            "risk": "medium",
+            "note": "Data lagras utanför EU"
+          },
+          {
+            "tool": "AI-chatt (företagsversion)",
+            "risk": "low",
+            "note": "EU-lagring och avtal finns"
+          }
         ],
-        "risk": { "high": "Hög risk", "medium": "Medel risk", "low": "Låg risk" },
+        "risk": {
+          "high": "Hög risk",
+          "medium": "Medel risk",
+          "low": "Låg risk"
+        },
         "alternative": "Säkrare alternativ föreslås för varje verktyg"
       }
     },
@@ -137,10 +153,22 @@
       "steps": {
         "title": "Så enkelt är det",
         "items": [
-          { "title": "Ladda upp er policy", "text": "PDF, Word eller inklistrad text." },
-          { "title": "Granska vad som delas", "text": "Känsliga uppgifter döljs automatiskt." },
-          { "title": "Välj era AI-verktyg", "text": "Från en färdig lista." },
-          { "title": "Få er rapport", "text": "Risker, regler och säkrare alternativ." }
+          {
+            "title": "Ladda upp er policy",
+            "text": "PDF, Word eller inklistrad text."
+          },
+          {
+            "title": "Granska vad som delas",
+            "text": "Känsliga uppgifter döljs automatiskt."
+          },
+          {
+            "title": "Välj era AI-verktyg",
+            "text": "Från en färdig lista."
+          },
+          {
+            "title": "Få er rapport",
+            "text": "Risker, regler och säkrare alternativ."
+          }
         ]
       },
       "cta": {
@@ -156,9 +184,94 @@
     }
   },
   "freeTrial": {
-    "title": "Gratis provperiod",
-    "body": "Här kommer ni snart kunna ladda upp er policy och få en riskrapport. Sidan är under uppbyggnad.",
-    "back": "Tillbaka till startsidan"
+    "title": "Kontrollera era AI-verktyg",
+    "intro": "Börja med att ladda upp er policy. Allt sker i din webbläsare – filen laddas aldrig upp.",
+    "steps": {
+      "label": "Framsteg",
+      "upload": "Ladda upp",
+      "review": "Granska",
+      "tools": "Välj verktyg",
+      "report": "Rapport",
+      "current": "(nuvarande steg)",
+      "done": "(klart)"
+    },
+    "upload": {
+      "dropTitle": "Ladda upp företagets policy och riktlinjer.",
+      "dropText": "Alla känsliga uppgifter filtreras bort.",
+      "dropHint": "Klicka för att välja en fil eller dra och släpp den här · PDF, max 10 MB",
+      "dropActive": "Släpp filen här",
+      "reading": "Läser {name}…",
+      "ready": "{count} känsliga uppgifter hittade och dolda",
+      "readyNone": "Inga känsliga uppgifter hittades automatiskt – du kan dölja text själv i nästa steg",
+      "pages": "{count} sidor",
+      "remove": "Ta bort {name}",
+      "next": "Nästa steg",
+      "nextInfo": "I nästa steg ser du din fil med känsliga uppgifter bortfiltrerade. Sedan väljer du om de filtrerade uppgifterna får användas för att ta fram resultatet.",
+      "sample": "Har du ingen policy till hands?",
+      "sampleLink": "Ladda ner en exempelpolicy (PDF)",
+      "errors": {
+        "not-pdf": "Filen är inte en PDF. Välj en PDF-fil.",
+        "too-large": "Filen är större än 10 MB. Välj en mindre fil.",
+        "no-text": "Vi hittade ingen text i filen. Den verkar vara skannad. Välj en PDF med markerbar text.",
+        "password": "Filen är lösenordsskyddad. Ta bort lösenordet och försök igen.",
+        "unreadable": "Filen gick inte att läsa. Den kan vara skadad."
+      }
+    },
+    "review": {
+      "title": "Granska vad som delas",
+      "intro": "Dolda uppgifter har ersatts med en kod, till exempel [EMAIL_1]. Klicka på en kod för att visa uppgiften igen om den inte är känslig.",
+      "summary": "{count} uppgifter dolda",
+      "flagged": "{count} avsnitt märkt som konfidentiellt – kontrollera",
+      "types": {
+        "email": "E-post",
+        "phone": "Telefon",
+        "personalId": "Personnummer",
+        "orgNumber": "Organisationsnummer",
+        "iban": "IBAN",
+        "card": "Kortnummer",
+        "bankAccount": "Bankgiro/plusgiro",
+        "ip": "IP-adress",
+        "secret": "Nyckel eller lösenord",
+        "url": "Länk",
+        "address": "Adress",
+        "amount": "Belopp",
+        "financial": "Ekonomisk siffra",
+        "confidential": "Konfidentiellt avsnitt",
+        "term": "Egna ord",
+        "number": "Siffra",
+        "name": "Namn",
+        "manual": "Dolt av dig"
+      },
+      "viewMarked": "Granska",
+      "viewSent": "Det som skickas",
+      "viewLabel": "Visning",
+      "documentLabel": "Din fil med dolda uppgifter",
+      "sentLabel": "Exakt den text som skickas",
+      "hiddenMark": "{type}, dold. Klicka för att visa.",
+      "shownMark": "{type}, visas. Klicka för att dölja.",
+      "flagHint": "Märkt som konfidentiellt",
+      "hideFlag": "Dölj avsnittet",
+      "hideSelection": "Dölj markerad text",
+      "selectTip": "Tips: markera text med musen för att dölja den.",
+      "termsLabel": "Ord som alltid ska döljas",
+      "termsHelp": "Till exempel företagsnamn, kunder, projekt eller personer.",
+      "termsPlaceholder": "Skriv ett ord och tryck Enter",
+      "addTerm": "Lägg till",
+      "removeTerm": "Ta bort {term}",
+      "strictLabel": "Strikt läge",
+      "strictHelp": "Döljer också alla siffror och namn mitt i meningar.",
+      "namesNote": "Namn på personer hittas bara om du lägger till dem ovan eller slår på strikt läge.",
+      "consent": "Jag godkänner att den filtrerade texten används för att ta fram resultatet.",
+      "consentHelp": "Endast texten under ”Det som skickas” används. Originalfilen lämnar aldrig din webbläsare.",
+      "continue": "Godkänn och fortsätt",
+      "back": "Tillbaka",
+      "startOver": "Börja om"
+    },
+    "tools": {
+      "title": "Välj AI-verktyg som ert företag använder",
+      "body": "Det här steget byggs härnäst. Din filtrerade policy är sparad i den här fliken tills du stänger den.",
+      "back": "Tillbaka till granskningen"
+    }
   },
   "notFound": {
     "title": "Sidan hittades inte",

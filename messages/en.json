@@ -36,11 +36,27 @@
         "title": "Risk report",
         "hidden": "14 sensitive details hidden before analysis",
         "rows": [
-          { "tool": "DeepSeek (free plan)", "risk": "high", "note": "May train on your data" },
-          { "tool": "Meeting recording tool", "risk": "medium", "note": "Data stored outside the EU" },
-          { "tool": "AI chat (business plan)", "risk": "low", "note": "EU storage and contract in place" }
+          {
+            "tool": "DeepSeek (free plan)",
+            "risk": "high",
+            "note": "May train on your data"
+          },
+          {
+            "tool": "Meeting recording tool",
+            "risk": "medium",
+            "note": "Data stored outside the EU"
+          },
+          {
+            "tool": "AI chat (business plan)",
+            "risk": "low",
+            "note": "EU storage and contract in place"
+          }
         ],
-        "risk": { "high": "High risk", "medium": "Medium risk", "low": "Low risk" },
+        "risk": {
+          "high": "High risk",
+          "medium": "Medium risk",
+          "low": "Low risk"
+        },
         "alternative": "Safer alternatives suggested for every tool"
       }
     },
@@ -137,10 +153,22 @@
       "steps": {
         "title": "It's this simple",
         "items": [
-          { "title": "Upload your policy", "text": "PDF, Word or pasted text." },
-          { "title": "Check what is shared", "text": "Sensitive details are hidden automatically." },
-          { "title": "Pick your AI tools", "text": "From a ready-made list." },
-          { "title": "Get your report", "text": "Risks, rules and safer alternatives." }
+          {
+            "title": "Upload your policy",
+            "text": "PDF, Word or pasted text."
+          },
+          {
+            "title": "Check what is shared",
+            "text": "Sensitive details are hidden automatically."
+          },
+          {
+            "title": "Pick your AI tools",
+            "text": "From a ready-made list."
+          },
+          {
+            "title": "Get your report",
+            "text": "Risks, rules and safer alternatives."
+          }
         ]
       },
       "cta": {
@@ -156,9 +184,94 @@
     }
   },
   "freeTrial": {
-    "title": "Free trial",
-    "body": "This is where you will soon upload your policy and get a risk report. The page is under construction.",
-    "back": "Back to home page"
+    "title": "Check your AI tools",
+    "intro": "Start by uploading your policy. Everything happens in your browser – the file is never uploaded.",
+    "steps": {
+      "label": "Progress",
+      "upload": "Upload",
+      "review": "Review",
+      "tools": "Pick tools",
+      "report": "Report",
+      "current": "(current step)",
+      "done": "(done)"
+    },
+    "upload": {
+      "dropTitle": "Upload your company policy and guidelines.",
+      "dropText": "All sensitive data will be filtered out.",
+      "dropHint": "Click to choose a file or drag and drop it here · PDF, max 10 MB",
+      "dropActive": "Drop the file here",
+      "reading": "Reading {name}…",
+      "ready": "{count} sensitive details found and hidden",
+      "readyNone": "No sensitive details were found automatically – you can hide text yourself in the next step",
+      "pages": "{count} pages",
+      "remove": "Remove {name}",
+      "next": "Next step",
+      "nextInfo": "In the next step you will see your file with the sensitive data filtered out. Then you choose whether the filtered data may be used to find the result.",
+      "sample": "No policy at hand?",
+      "sampleLink": "Download an example policy (PDF)",
+      "errors": {
+        "not-pdf": "The file is not a PDF. Please choose a PDF file.",
+        "too-large": "The file is larger than 10 MB. Please choose a smaller file.",
+        "no-text": "We found no text in the file. It seems to be scanned. Please choose a PDF with selectable text.",
+        "password": "The file is password-protected. Remove the password and try again.",
+        "unreadable": "The file could not be read. It may be damaged."
+      }
+    },
+    "review": {
+      "title": "Check what will be shared",
+      "intro": "Hidden details have been replaced with a code, such as [EMAIL_1]. Click a code to show the detail again if it is not sensitive.",
+      "summary": "{count} details hidden",
+      "flagged": "{count} section marked as confidential – please check",
+      "types": {
+        "email": "Email",
+        "phone": "Phone",
+        "personalId": "Personal ID number",
+        "orgNumber": "Company reg. number",
+        "iban": "IBAN",
+        "card": "Card number",
+        "bankAccount": "Bank account",
+        "ip": "IP address",
+        "secret": "Key or password",
+        "url": "Link",
+        "address": "Address",
+        "amount": "Amount",
+        "financial": "Financial figure",
+        "confidential": "Confidential section",
+        "term": "Your words",
+        "number": "Number",
+        "name": "Name",
+        "manual": "Hidden by you"
+      },
+      "viewMarked": "Review",
+      "viewSent": "What will be sent",
+      "viewLabel": "View",
+      "documentLabel": "Your file with hidden details",
+      "sentLabel": "Exactly the text that will be sent",
+      "hiddenMark": "{type}, hidden. Click to show.",
+      "shownMark": "{type}, shown. Click to hide.",
+      "flagHint": "Marked as confidential",
+      "hideFlag": "Hide this section",
+      "hideSelection": "Hide selected text",
+      "selectTip": "Tip: select text with the mouse to hide it.",
+      "termsLabel": "Words to always hide",
+      "termsHelp": "For example company names, clients, projects or people.",
+      "termsPlaceholder": "Type a word and press Enter",
+      "addTerm": "Add",
+      "removeTerm": "Remove {term}",
+      "strictLabel": "Strict mode",
+      "strictHelp": "Also hides every number and names in the middle of sentences.",
+      "namesNote": "Names of people are only found if you add them above or turn on strict mode.",
+      "consent": "I allow the filtered text to be used to find the result.",
+      "consentHelp": "Only the text under “What will be sent” is used. The original file never leaves your browser.",
+      "continue": "Allow and continue",
+      "back": "Back",
+      "startOver": "Start over"
+    },
+    "tools": {
+      "title": "Pick AI tools used by your company",
+      "body": "This step is being built next. Your filtered policy is kept in this browser tab until you close it.",
+      "back": "Back to review"
+    }
   },
   "notFound": {
     "title": "Page not found",
