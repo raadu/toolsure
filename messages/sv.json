@@ -183,7 +183,8 @@
       "eyebrow": "Teamet",
       "title": "Människorna bakom ToolSure",
       "linkedin": "LinkedIn-profil för {name}",
-      "email": "Skicka e-post till {name}"
+      "email": "Skicka e-post till {name}",
+      "website": "Webbplats för {name}"
     }
   },
   "freeTrial": {
