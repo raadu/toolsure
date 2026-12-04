@@ -1,0 +1,28 @@
+{
+  "meta": {
+    "title": "ToolSure – Are your AI tools safe?",
+    "description": "Check whether your company's AI tools follow EU rules and your own policy, and find safer alternatives."
+  },
+  "header": {
+    "home": "ToolSure – go to home page",
+    "skipToContent": "Skip to content"
+  },
+  "language": {
+    "label": "Language",
+    "sv": "Svenska",
+    "en": "English"
+  },
+  "footer": {
+    "disclaimer": "ToolSure gives guidance, not legal advice. Always confirm important decisions with your data protection officer or legal advisor.",
+    "privacy": "Sensitive information is removed in your browser before anything is sent. We store nothing."
+  },
+  "home": {
+    "title": "Are your AI tools safe?",
+    "subtitle": "Upload your policy, choose the AI tools you use and get a clear risk report with safer alternatives – in minutes.",
+    "comingSoon": "Under construction"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "back": "Go to home page"
+  }
+}

@@ -12,13 +12,13 @@ Hackathon constraints: built in one day with Next.js, no auth, no database, a fr
 
 | Topic | Recommendation | Why |
 |---|---|---|
-| Framework | **Next.js 15 (App Router) + TypeScript** | Your requirement. |
-| Styling/UI | **Tailwind CSS v4 + shadcn/ui** (Radix primitives) + lucide-react icons | Accessible components (focus, ARIA, keyboard) out of the box, fast to build. |
+| Framework | **Next.js 16.5 (Active LTS, App Router, Cache Components) + TypeScript** | Your requirement. |
+| Styling/UI | **Tailwind CSS v4 + shadcn/ui** (Base UI primitives) + lucide-react icons | Accessible components (focus, ARIA, keyboard) out of the box, fast to build. |
 | AI provider | **Groq** (free tier), model `llama-3.3-70b-versatile` (fallback `openai/gpt-oss-120b`), JSON mode | Very fast (good for a live demo), free with no card, and Groq does not train on API data. That matters for a privacy product. Gemini's free tier *may use inputs for training*, which would undercut the pitch. |
 | "No backend" | **No separate server and no DB.** One stateless Next.js Route Handler (`/api/analyze`) proxies to Groq. | The API key must not ship to the browser. A route handler is a single serverless function on the same deploy, not a backend to maintain. |
 | Storage | `localStorage` only (last analysis plus the user's selections) | Data persists between visits without a DB. |
 | Redaction | **Client-side** (in the browser) before any network call | Strong privacy story: raw policy never leaves the device. |
-| i18n | **next-intl**, routes `/sv` (default) and `/en` | Standard, SSR-friendly, and has a language switcher. |
+| i18n | **Next.js built-in i18n**: `proxy.ts` redirect, `app/[lang]` root layout, JSON dictionaries. Routes `/sv` (default) and `/en`. The chosen language is remembered in a cookie. | No extra dependency, and it is the pattern in the official Next.js 16 docs. |
 | Deploy | **Vercel Hobby (free)**, `GROQ_API_KEY` as an env var | Zero-config for Next.js, gives a preview URL per push. |
 | Repo | Public GitHub repo **`raadu/toolsure`** | Your request. |
 
@@ -201,8 +201,8 @@ toolsure/
   data/ tools.json, regulations.json, incidents.json,
         sample-policy.sv.md, sample-policy.en.md      # sample includes fake budget/personnummer to show redaction
   scripts/ import-aiid.ts       # refresh incidents.json from an AIID snapshot
-  messages/ sv.json, en.json    # next-intl dictionaries
-  i18n/ routing.ts, request.ts; middleware.ts
+  messages/ sv.json, en.json    # translation dictionaries
+  i18n/ config.ts, dictionaries.ts, provider.tsx; proxy.ts
   .env.example                  # GROQ_API_KEY=
   README.md                     # pitch, screenshots, run & deploy steps
 ```
@@ -210,7 +210,7 @@ toolsure/
 ---
 
 ## 8. Build order (one-day timeline)
-1. **Setup (≈45 min)**: `create-next-app` (TS, Tailwind, App Router, ESLint), shadcn init, next-intl with sv/en, base layout and header. `git init`, `gh repo create toolsure --public --source . --push`. Connect Vercel to the repo and add `GROQ_API_KEY`.
+1. **Setup (≈45 min)**: `create-next-app` (TS, Tailwind, App Router, ESLint), shadcn init, built-in i18n with sv/en, base layout and header. `git init`, `gh repo create toolsure --public --source . --push`. Connect Vercel to the repo and add `GROQ_API_KEY`.
 2. **Upload and parsing (≈1 h)**: Step 1 with PDF/DOCX/TXT/paste, plus the sample policy.
 3. **Redaction (≈2 h)**: the pattern, financial and company-term layers, Luhn, the strictness switch, and the highlighted review UI with toggles and manual redaction, plus unit tests (Vitest).
 4. **Tool catalog and selection (≈1 h)**: `tools.json`, a searchable grid, and plan/usage inputs.
