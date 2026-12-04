@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
 import Link from "next/link";
+import { fontVariables } from "@/lib/fonts";
 import "./globals.css";
-
-const geistSans = Geist({ variable: "--font-sans", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "404 – ToolSure",
@@ -13,7 +11,7 @@ export const metadata: Metadata = {
 // so it is bilingual.
 export default function GlobalNotFound() {
   return (
-    <html lang="sv" className={`${geistSans.variable} h-full antialiased`}>
+    <html lang="sv" className={`${fontVariables} h-full antialiased`}>
       <body className="flex min-h-full flex-col items-center justify-center gap-6 px-4 text-center">
         <p className="text-6xl font-semibold text-primary">404</p>
         <h1 className="text-2xl font-semibold">

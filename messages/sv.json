@@ -5,7 +5,14 @@
   },
   "header": {
     "home": "ToolSure – till startsidan",
-    "skipToContent": "Hoppa till innehållet"
+    "skipToContent": "Hoppa till innehållet",
+    "mainNav": "Huvudmeny"
+  },
+  "nav": {
+    "useCases": "För vem",
+    "benefits": "Fördelar",
+    "team": "Teamet",
+    "cta": "Testa gratis"
   },
   "language": {
     "label": "Språk",
@@ -17,9 +24,141 @@
     "privacy": "Känsliga uppgifter tas bort i din webbläsare innan något skickas. Vi sparar ingenting."
   },
   "home": {
-    "title": "Är era AI-verktyg säkra?",
-    "subtitle": "Ladda upp er policy, välj de AI-verktyg ni använder och få en tydlig riskrapport med säkrare alternativ – på några minuter.",
-    "comingSoon": "Under uppbyggnad"
+    "hero": {
+      "eyebrow": "AI-säkerhet för tjänsteföretag",
+      "title": "Vet ni om era AI-verktyg är säkra?",
+      "subtitle": "ToolSure granskar de AI-verktyg ni använder mot EU:s regler och er egen policy. På några minuter får ni en tydlig riskrapport – och säkrare alternativ.",
+      "cta": "Testa gratis",
+      "ctaNote": "Inget konto. Ingen installation.",
+      "scrollHint": "Läs mer",
+      "preview": {
+        "label": "Exempel på en riskrapport",
+        "title": "Riskrapport",
+        "hidden": "14 känsliga uppgifter dolda innan analys",
+        "rows": [
+          { "tool": "DeepSeek (gratisversion)", "risk": "high", "note": "Kan träna på era data" },
+          { "tool": "Verktyg för mötesinspelning", "risk": "medium", "note": "Data lagras utanför EU" },
+          { "tool": "AI-chatt (företagsversion)", "risk": "low", "note": "EU-lagring och avtal finns" }
+        ],
+        "risk": { "high": "Hög risk", "medium": "Medel risk", "low": "Låg risk" },
+        "alternative": "Säkrare alternativ föreslås för varje verktyg"
+      }
+    },
+    "useCases": {
+      "eyebrow": "För vem",
+      "title": "Byggt för företag som hanterar andras data",
+      "intro": "Tjänsteföretag arbetar med kunders, kandidaters och medarbetares information varje dag. När medarbetare börjar använda AI-verktyg behöver ni veta vart den informationen tar vägen.",
+      "items": [
+        {
+          "id": "consulting",
+          "title": "Konsultbolag",
+          "why": "Konsulter klistrar in kundunderlag i AI-verktyg. Ni behöver kunna visa kunderna att deras information är skyddad."
+        },
+        {
+          "id": "it",
+          "title": "IT- och tjänsteföretag",
+          "why": "Kodassistenter läser kundernas källkod. Säkerheten i leverantörskedjan är ert ansvar."
+        },
+        {
+          "id": "agency",
+          "title": "Byråer inom marknad och kommunikation",
+          "why": "Text- och bildverktyg får ta del av kundbriefer och opublicerade kampanjer."
+        },
+        {
+          "id": "recruitment",
+          "title": "Rekrytering och bemanning",
+          "why": "CV:n är personuppgifter, och AI i rekrytering räknas som hög risk enligt EU:s AI-förordning."
+        },
+        {
+          "id": "finance",
+          "title": "Redovisning och juridik",
+          "why": "Ekonomiska uppgifter och sekretessbelagda ärenden kräver extra försiktighet."
+        },
+        {
+          "id": "hr",
+          "title": "HR och ledning i alla företag",
+          "why": "Ni ansvarar för policyn och för att medarbetarna har tillräcklig AI-kunskap."
+        }
+      ],
+      "whyNow": {
+        "title": "Varför just nu?",
+        "items": [
+          {
+            "title": "Medarbetarna använder redan AI",
+            "text": "Ofta utan att IT eller ledningen vet vilka verktyg eller vilka data det gäller."
+          },
+          {
+            "title": "Nya EU-regler gäller",
+            "text": "AI-förordningen kräver bland annat att personalen har tillräcklig AI-kunskap. GDPR gäller fortfarande fullt ut."
+          },
+          {
+            "title": "Kunderna ställer frågor",
+            "text": "Allt fler kunder vill veta hur ni använder AI innan de skriver avtal."
+          }
+        ]
+      }
+    },
+    "benefits": {
+      "eyebrow": "Varför ToolSure",
+      "title": "Enkelt att använda. Byggt för att skydda era data.",
+      "intro": "Det som annars tar veckor av utredning gör ToolSure på några minuter – utan att ni behöver vara jurist eller IT-expert.",
+      "items": [
+        {
+          "id": "privacy",
+          "title": "Integritet först",
+          "text": "Namn, personnummer, kontaktuppgifter och ekonomiska siffror döljs i er webbläsare innan något skickas. Ni ser exakt vad som delas."
+        },
+        {
+          "id": "policy",
+          "title": "Utgår från er egen policy",
+          "text": "Inga generella råd. Varje verktyg bedöms mot de regler ni själva har satt upp."
+        },
+        {
+          "id": "regulations",
+          "title": "EU-reglerna inbyggda",
+          "text": "GDPR, AI-förordningen och NIS2 med hänvisning till rätt artikel, förklarat på vanlig svenska."
+        },
+        {
+          "id": "incidents",
+          "title": "Verkliga incidenter",
+          "text": "Se dataläckor, böter och förbud som rör verktygen ni använder – alltid med källa."
+        },
+        {
+          "id": "alternatives",
+          "title": "Säkrare alternativ",
+          "text": "Konkreta förslag på vad ni kan byta till och vilka steg ni bör ta härnäst."
+        },
+        {
+          "id": "fast",
+          "title": "Klart på minuter",
+          "text": "Inget konto och ingen installation. Fungerar på svenska och engelska, på dator och mobil."
+        }
+      ],
+      "steps": {
+        "title": "Så enkelt är det",
+        "items": [
+          { "title": "Ladda upp er policy", "text": "PDF, Word eller inklistrad text." },
+          { "title": "Granska vad som delas", "text": "Känsliga uppgifter döljs automatiskt." },
+          { "title": "Välj era AI-verktyg", "text": "Från en färdig lista." },
+          { "title": "Få er rapport", "text": "Risker, regler och säkrare alternativ." }
+        ]
+      },
+      "cta": {
+        "title": "Redo att se hur säkra era AI-verktyg är?",
+        "button": "Testa gratis"
+      }
+    },
+    "team": {
+      "eyebrow": "Teamet",
+      "title": "Människorna bakom ToolSure",
+      "linkedin": "LinkedIn-profil för {name}",
+      "email": "Skicka e-post till {name}"
+    }
+  },
+  "freeTrial": {
+    "title": "Gratis provperiod",
+    "body": "Här kommer ni snart kunna ladda upp er policy och få en riskrapport. Sidan är under uppbyggnad.",
+    "back": "Tillbaka till startsidan"
   },
   "notFound": {
     "title": "Sidan hittades inte",
