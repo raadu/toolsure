@@ -85,6 +85,7 @@ npm run dev                  # http://localhost:3000
 |---|---|---|
 | `GROQ_API_KEY` | Yes | Free key from https://console.groq.com |
 | `NVD_API_KEY` | No | Raises the NVD rate limit |
+| `GROQ_MODEL` | No | Defaults to `openai/gpt-oss-120b` |
 
 ### AI incident data
 

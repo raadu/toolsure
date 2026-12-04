@@ -46,14 +46,14 @@ export function ToolsStep({
     <div className="flex flex-col gap-8">
       <fieldset className="flex flex-col gap-4">
         <legend className="sr-only">{t.legend}</legend>
-        <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
           {AI_TOOLS.map((tool) => {
             const on = chosen.has(tool.id);
             return (
               <li key={tool.id}>
                 <label
                   className={cn(
-                    "relative flex h-full min-h-36 cursor-pointer flex-col items-center justify-center gap-3 rounded-2xl border-2 bg-card p-4 text-center transition-colors sm:flex-row sm:justify-start sm:gap-4 sm:p-5 sm:text-left",
+                    "relative flex h-full min-h-24 cursor-pointer items-center gap-4 rounded-2xl border-2 bg-card p-4 pr-12 text-left transition-colors sm:min-h-36 sm:flex-col sm:items-start sm:justify-center sm:p-5",
                     "has-focus-visible:ring-4 has-focus-visible:ring-ring/40",
                     on ? "border-primary bg-accent" : "border-border hover:border-primary/60 hover:bg-accent/40",
                   )}
