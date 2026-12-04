@@ -1,0 +1,382 @@
+{
+  "meta": {
+    "checkedOn": "2026-12-04",
+    "note": "Short, plain-language summaries for grounding the AI report. Not legal advice. AI Act dates are as amended by Regulation (EU) 2026/1744 (Digital Omnibus on AI, OJ 24.7.2026, in force 27.7.2026).",
+    "sources": [
+      {
+        "name": "EU AI Act, Regulation (EU) 2024/1689",
+        "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj"
+      },
+      {
+        "name": "Digital Omnibus on AI, Regulation (EU) 2026/1744",
+        "url": "https://eur-lex.europa.eu/eli/reg/2026/1744/oj"
+      },
+      {
+        "name": "GDPR, Regulation (EU) 2016/679",
+        "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+      },
+      {
+        "name": "EU-US Data Privacy Framework adequacy decision (EU) 2023/1795",
+        "url": "https://eur-lex.europa.eu/eli/dec_impl/2023/1795/oj"
+      },
+      {
+        "name": "NIS2 Directive (EU) 2022/2555",
+        "url": "https://eur-lex.europa.eu/eli/dir/2022/2555/oj"
+      },
+      {
+        "name": "Cybersäkerhetslag (2025:1506)",
+        "url": "https://svenskforfattningssamling.se/sites/default/files/sfs/2025-12/SFS2025-1506.pdf"
+      },
+      {
+        "name": "PRC National Intelligence Law (unofficial English translation)",
+        "url": "https://www.chinalawtranslate.com/en/national-intelligence-law-of-the-p-r-c-2017/"
+      }
+    ]
+  },
+  "regulations": [
+    {
+      "id": "GDPR-5",
+      "law": "gdpr",
+      "reference": "Art. 5",
+      "appliesFrom": "2018-05-25",
+      "triggers": [
+        "always"
+      ],
+      "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+      "title": {
+        "en": "Data protection principles",
+        "sv": "Principer för behandling av personuppgifter"
+      },
+      "summary": {
+        "en": "Personal data may only be used for clear, stated purposes, limited to what is necessary, kept no longer than needed and protected against leaks. The company must be able to show that it follows these principles (accountability). Pasting personal data into an AI tool is processing and must respect them.",
+        "sv": "Personuppgifter får bara användas för tydliga, angivna ändamål, begränsas till det som behövs, inte sparas längre än nödvändigt och skyddas mot läckor. Företaget ska kunna visa att det följer principerna (ansvarsskyldighet). Att klistra in personuppgifter i ett AI-verktyg är behandling och måste följa dem."
+      }
+    },
+    {
+      "id": "GDPR-6",
+      "law": "gdpr",
+      "reference": "Art. 6",
+      "appliesFrom": "2018-05-25",
+      "triggers": [
+        "always"
+      ],
+      "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+      "title": {
+        "en": "Lawful basis for processing",
+        "sv": "Rättslig grund för behandling"
+      },
+      "summary": {
+        "en": "Every use of personal data needs a legal basis, such as a contract, a legal obligation or a documented legitimate interest. A new use, for example sending customer or employee data to an AI tool, needs its own assessment.",
+        "sv": "Varje användning av personuppgifter kräver en rättslig grund, till exempel avtal, rättslig förpliktelse eller ett dokumenterat berättigat intresse. En ny användning, till exempel att skicka kund- eller personaldata till ett AI-verktyg, behöver en egen bedömning."
+      }
+    },
+    {
+      "id": "GDPR-9",
+      "law": "gdpr",
+      "reference": "Art. 9",
+      "appliesFrom": "2018-05-25",
+      "triggers": [
+        "usage:hr",
+        "usage:sensitive"
+      ],
+      "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+      "title": {
+        "en": "Sensitive personal data",
+        "sv": "Känsliga personuppgifter"
+      },
+      "summary": {
+        "en": "Data about health, ethnic origin, religion, political opinions, trade union membership, sex life or sexual orientation, and biometric data used to identify people, may as a rule not be processed. The exceptions are narrow (for example obligations in employment law) and need extra safeguards.",
+        "sv": "Uppgifter om hälsa, etniskt ursprung, religion, politiska åsikter, medlemskap i fackförening, sexualliv eller sexuell läggning, samt biometriska uppgifter för att identifiera personer, får som huvudregel inte behandlas. Undantagen är snäva (till exempel skyldigheter enligt arbetsrätten) och kräver extra skyddsåtgärder."
+      }
+    },
+    {
+      "id": "GDPR-22",
+      "law": "gdpr",
+      "reference": "Art. 22",
+      "appliesFrom": "2018-05-25",
+      "triggers": [
+        "usage:hr"
+      ],
+      "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+      "title": {
+        "en": "Automated decisions about people",
+        "sv": "Automatiserade beslut om personer"
+      },
+      "summary": {
+        "en": "People have the right not to be subject to a decision based solely on automated processing that has legal or similarly significant effects, such as rejecting a job applicant. Where allowed, the person must be able to get human review, express their view and contest the decision.",
+        "sv": "Personer har rätt att inte bli föremål för beslut som enbart grundas på automatiserad behandling och som har rättsliga eller liknande betydande följder, till exempel att en arbetssökande sorteras bort. Där det är tillåtet ska personen kunna få en mänsklig prövning, framföra sin åsikt och bestrida beslutet."
+      }
+    },
+    {
+      "id": "GDPR-28",
+      "law": "gdpr",
+      "reference": "Art. 28",
+      "appliesFrom": "2018-05-25",
+      "triggers": [
+        "always"
+      ],
+      "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+      "title": {
+        "en": "Processor agreement (DPA) with the AI vendor",
+        "sv": "Personuppgiftsbiträdesavtal med AI-leverantören"
+      },
+      "summary": {
+        "en": "A vendor that processes personal data for the company must give sufficient guarantees and sign a data processing agreement: it may only use the data on the company's instructions, must keep it secure and needs approval for sub-processors. Consumer and free plans often lack such an agreement.",
+        "sv": "En leverantör som behandlar personuppgifter åt företaget måste ge tillräckliga garantier och teckna ett personuppgiftsbiträdesavtal: den får bara använda uppgifterna enligt företagets instruktioner, ska skydda dem och behöver godkännande för underbiträden. Konsument- och gratisplaner saknar ofta ett sådant avtal."
+      }
+    },
+    {
+      "id": "GDPR-32",
+      "law": "gdpr",
+      "reference": "Art. 32",
+      "appliesFrom": "2018-05-25",
+      "triggers": [
+        "always"
+      ],
+      "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+      "title": {
+        "en": "Security of processing",
+        "sv": "Säkerhet i behandlingen"
+      },
+      "summary": {
+        "en": "The company and its vendors must use appropriate technical and organisational security measures, such as access control, encryption and pseudonymisation, matched to the risk. Uncontrolled use of AI tools with company data is a common gap.",
+        "sv": "Företaget och dess leverantörer ska ha lämpliga tekniska och organisatoriska säkerhetsåtgärder, till exempel behörighetsstyrning, kryptering och pseudonymisering, anpassade efter risken. Okontrollerad användning av AI-verktyg med företagsdata är en vanlig brist."
+      }
+    },
+    {
+      "id": "GDPR-35",
+      "law": "gdpr",
+      "reference": "Art. 35",
+      "appliesFrom": "2018-05-25",
+      "triggers": [
+        "usage:hr",
+        "usage:sensitive"
+      ],
+      "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+      "title": {
+        "en": "Data protection impact assessment (DPIA)",
+        "sv": "Konsekvensbedömning avseende dataskydd"
+      },
+      "summary": {
+        "en": "Before processing that is likely to be high risk, especially with new technology, the company must assess and document the risks to people and how they are reduced. Systematic evaluation of employees or large-scale use of sensitive data are typical cases.",
+        "sv": "Före behandling som sannolikt innebär hög risk, särskilt med ny teknik, ska företaget bedöma och dokumentera riskerna för de registrerade och hur de minskas. Systematisk bedömning av anställda eller omfattande behandling av känsliga uppgifter är typiska fall."
+      }
+    },
+    {
+      "id": "GDPR-44",
+      "law": "gdpr",
+      "reference": "Art. 44–49 (Chapter V)",
+      "appliesFrom": "2018-05-25",
+      "triggers": [
+        "always"
+      ],
+      "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+      "title": {
+        "en": "Transfers of personal data outside the EU/EEA",
+        "sv": "Överföring av personuppgifter utanför EU/EES"
+      },
+      "summary": {
+        "en": "Personal data may only go to a country outside the EU/EEA if the Commission has found its protection adequate, or with safeguards such as standard contractual clauses plus an assessment of the destination country's laws (CJEU, Schrems II, 2020). China has no adequacy decision.",
+        "sv": "Personuppgifter får bara föras till ett land utanför EU/EES om kommissionen har beslutat att skyddsnivån är adekvat, eller med skyddsåtgärder som standardavtalsklausuler plus en bedömning av mottagarlandets lagar (EU-domstolen, Schrems II, 2020). Kina saknar beslut om adekvat skyddsnivå."
+      }
+    },
+    {
+      "id": "GDPR-45-DPF",
+      "law": "gdpr",
+      "reference": "Art. 45, Decision (EU) 2023/1795",
+      "appliesFrom": "2023-07-10",
+      "triggers": [
+        "country:US"
+      ],
+      "url": "https://eur-lex.europa.eu/eli/dec_impl/2023/1795/oj",
+      "title": {
+        "en": "EU-US Data Privacy Framework",
+        "sv": "Dataskyddsramen mellan EU och USA"
+      },
+      "summary": {
+        "en": "Transfers to US companies are allowed without extra safeguards only if the company is certified under the EU-US Data Privacy Framework. The EU General Court upheld the framework in September 2025; an appeal is pending at the Court of Justice, so it is wise to keep a fallback such as standard contractual clauses.",
+        "sv": "Överföring till amerikanska företag är tillåten utan extra skyddsåtgärder bara om företaget är certifierat enligt dataskyddsramen mellan EU och USA. EU:s tribunal godkände ramen i september 2025; ett överklagande pågår i EU-domstolen, så det är klokt att ha en reserv som standardavtalsklausuler."
+      }
+    },
+    {
+      "id": "AIA-4",
+      "law": "ai-act",
+      "reference": "Art. 4",
+      "appliesFrom": "2025-02-02",
+      "triggers": [
+        "always"
+      ],
+      "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+      "title": {
+        "en": "AI literacy",
+        "sv": "AI-kunnighet"
+      },
+      "summary": {
+        "en": "Companies that use AI systems must take measures to support the AI literacy of staff who operate or use them, taking into account their knowledge and the context of use. Since the 2026 amendment no specific level is required, but training and guidelines should be in place.",
+        "sv": "Företag som använder AI-system ska vidta åtgärder för att stödja AI-kunnigheten hos personal som hanterar eller använder dem, med hänsyn till deras kunskaper och hur systemen används. Sedan ändringen 2026 krävs ingen viss nivå, men utbildning och riktlinjer bör finnas."
+      }
+    },
+    {
+      "id": "AIA-5",
+      "law": "ai-act",
+      "reference": "Art. 5",
+      "appliesFrom": "2025-02-02",
+      "triggers": [
+        "always"
+      ],
+      "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+      "title": {
+        "en": "Prohibited AI practices",
+        "sv": "Förbjudna AI-metoder"
+      },
+      "summary": {
+        "en": "Some uses are banned outright, including recognising employees' or students' emotions (except for medical or safety reasons), social scoring and manipulative techniques that cause harm. Since 2 December 2026 it is also banned to use AI to create sexual images of identifiable people without their explicit consent.",
+        "sv": "Vissa användningar är helt förbjudna, bland annat att känna igen anställdas eller elevers känslor (utom av medicinska eller säkerhetsskäl), social poängsättning och manipulativa tekniker som orsakar skada. Sedan 2 december 2026 är det också förbjudet att använda AI för att skapa sexuella bilder av identifierbara personer utan deras uttryckliga samtycke."
+      }
+    },
+    {
+      "id": "AIA-ANNEX-III-4",
+      "law": "ai-act",
+      "reference": "Art. 6(2), Annex III point 4",
+      "appliesFrom": "2027-12-02",
+      "triggers": [
+        "usage:hr"
+      ],
+      "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+      "title": {
+        "en": "High-risk: AI in employment and HR",
+        "sv": "Hög risk: AI i anställning och HR"
+      },
+      "summary": {
+        "en": "AI used to recruit or select people (job ads, screening CVs, evaluating candidates), to decide on promotion or dismissal, to allocate tasks based on behaviour or traits, or to monitor and evaluate employees is high-risk. The high-risk rules apply from 2 December 2027 (moved from August 2026 by the 2026 amendment).",
+        "sv": "AI som används för att rekrytera eller välja ut personer (jobbannonser, sålla CV:n, bedöma kandidater), besluta om befordran eller uppsägning, fördela arbetsuppgifter utifrån beteende eller egenskaper eller övervaka och bedöma anställda är högrisk. Högriskreglerna gäller från 2 december 2027 (flyttat från augusti 2026 genom ändringen 2026)."
+      }
+    },
+    {
+      "id": "AIA-26",
+      "law": "ai-act",
+      "reference": "Art. 26",
+      "appliesFrom": "2027-12-02",
+      "triggers": [
+        "usage:hr"
+      ],
+      "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+      "title": {
+        "en": "Duties of companies using high-risk AI",
+        "sv": "Skyldigheter för företag som använder AI med hög risk"
+      },
+      "summary": {
+        "en": "A company using a high-risk AI system must follow the vendor's instructions, assign trained people to oversee it, monitor it, keep its logs for at least six months, inform workers and their representatives before using it at the workplace, and tell people when it is used to make decisions about them.",
+        "sv": "Ett företag som använder ett AI-system med hög risk ska följa leverantörens instruktioner, utse utbildade personer som övervakar det, följa upp hur det fungerar, spara loggar i minst sex månader, informera arbetstagare och deras företrädare innan det används på arbetsplatsen och berätta för personer när det används för beslut om dem."
+      }
+    },
+    {
+      "id": "AIA-50",
+      "law": "ai-act",
+      "reference": "Art. 50",
+      "appliesFrom": "2026-08-02",
+      "triggers": [
+        "always"
+      ],
+      "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+      "title": {
+        "en": "Transparency for chatbots and AI-generated content",
+        "sv": "Transparens för chattbotar och AI-genererat innehåll"
+      },
+      "summary": {
+        "en": "People must be told when they interact with an AI system, unless it is obvious. Companies that publish deepfakes, or AI-generated text to inform the public on matters of public interest without human editorial review, must disclose that it is AI-generated. Applies since 2 August 2026.",
+        "sv": "Personer ska få veta när de interagerar med ett AI-system, om det inte är uppenbart. Företag som publicerar deepfakes, eller AI-genererad text för att informera allmänheten i frågor av allmänt intresse utan mänsklig redaktionell granskning, ska upplysa om att innehållet är AI-genererat. Gäller sedan 2 augusti 2026."
+      }
+    },
+    {
+      "id": "AIA-53",
+      "law": "ai-act",
+      "reference": "Art. 53",
+      "appliesFrom": "2025-08-02",
+      "triggers": [
+        "always"
+      ],
+      "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+      "title": {
+        "en": "Duties of general-purpose AI model providers",
+        "sv": "Skyldigheter för leverantörer av AI-modeller för allmänna ändamål"
+      },
+      "summary": {
+        "en": "Vendors of general-purpose AI models (the models behind tools like ChatGPT, Gemini or DeepSeek) must keep technical documentation, give information to companies building on them, have a copyright policy and publish a summary of training content. Models already on the market before 2 August 2025 have until 2 August 2027.",
+        "sv": "Leverantörer av AI-modeller för allmänna ändamål (modellerna bakom verktyg som ChatGPT, Gemini eller DeepSeek) ska ha teknisk dokumentation, ge information till företag som bygger på dem, ha en upphovsrättspolicy och publicera en sammanfattning av träningsdata. Modeller som fanns på marknaden före 2 augusti 2025 har till 2 augusti 2027."
+      }
+    },
+    {
+      "id": "CN-NIL-7",
+      "law": "non-eu",
+      "reference": "PRC National Intelligence Law, Art. 7",
+      "appliesFrom": "2017-06-28",
+      "triggers": [
+        "country:CN"
+      ],
+      "url": "https://www.chinalawtranslate.com/en/national-intelligence-law-of-the-p-r-c-2017/",
+      "title": {
+        "en": "Chinese law on cooperation with intelligence work",
+        "sv": "Kinesisk lag om samarbete med underrättelsearbete"
+      },
+      "summary": {
+        "en": "Chinese law requires all organisations and citizens to support, assist and cooperate with national intelligence work. How far this reaches is debated, but it is the kind of foreign law a transfer assessment under GDPR Chapter V must weigh for vendors based in China.",
+        "sv": "Kinesisk lag kräver att alla organisationer och medborgare stödjer, bistår och samarbetar med nationellt underrättelsearbete. Hur långt det sträcker sig är omdebatterat, men det är just sådan utländsk lag som en överföringsbedömning enligt GDPR kapitel V måste väga in för leverantörer i Kina."
+      }
+    },
+    {
+      "id": "NIS2-21",
+      "law": "nis2",
+      "reference": "NIS2 Art. 21, Cybersäkerhetslag (2025:1506)",
+      "appliesFrom": "2026-01-15",
+      "triggers": [
+        "always"
+      ],
+      "url": "https://eur-lex.europa.eu/eli/dir/2022/2555/oj",
+      "title": {
+        "en": "Cybersecurity and supplier risk (NIS2)",
+        "sv": "Cybersäkerhet och leverantörsrisker (NIS2)"
+      },
+      "summary": {
+        "en": "Companies covered by NIS2 (many medium-sized and large companies in critical sectors) must manage cybersecurity risks, including the security of their suppliers and service providers. Sweden applies it through the Cybersecurity Act (2025:1506), in force since 15 January 2026. Only relevant if the company is in scope.",
+        "sv": "Företag som omfattas av NIS2 (många medelstora och stora företag i samhällsviktiga sektorer) ska hantera cybersäkerhetsrisker, inklusive säkerheten hos sina leverantörer och tjänsteleverantörer. Sverige genomför det genom cybersäkerhetslagen (2025:1506), som gäller sedan 15 januari 2026. Relevant bara om företaget omfattas."
+      }
+    },
+    {
+      "id": "GDPR-83",
+      "law": "gdpr",
+      "reference": "Art. 83",
+      "appliesFrom": "2018-05-25",
+      "triggers": [
+        "always"
+      ],
+      "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+      "title": {
+        "en": "GDPR fines",
+        "sv": "Sanktionsavgifter enligt GDPR"
+      },
+      "summary": {
+        "en": "Breaking the principles, the legal basis rules, data subjects' rights or the transfer rules can cost up to EUR 20 million or 4 % of worldwide annual turnover, whichever is higher. Other breaches, for example of processor or security duties, up to EUR 10 million or 2 %.",
+        "sv": "Brott mot principerna, reglerna om rättslig grund, de registrerades rättigheter eller reglerna om överföring kan kosta upp till 20 miljoner euro eller 4 % av den globala årsomsättningen, det som är högst. Andra överträdelser, till exempel av biträdes- eller säkerhetskrav, upp till 10 miljoner euro eller 2 %."
+      }
+    },
+    {
+      "id": "AIA-99",
+      "law": "ai-act",
+      "reference": "Art. 99",
+      "appliesFrom": "2025-08-02",
+      "triggers": [
+        "always"
+      ],
+      "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+      "title": {
+        "en": "AI Act fines",
+        "sv": "Sanktionsavgifter enligt AI-förordningen"
+      },
+      "summary": {
+        "en": "Using a prohibited AI practice can cost up to EUR 35 million or 7 % of worldwide annual turnover; breaking other duties, such as those of companies using high-risk AI or the transparency rules, up to EUR 15 million or 3 %. For small and medium-sized companies the lower amount applies.",
+        "sv": "Att använda en förbjuden AI-metod kan kosta upp till 35 miljoner euro eller 7 % av den globala årsomsättningen; brott mot andra skyldigheter, till exempel för företag som använder AI med hög risk eller transparensreglerna, upp till 15 miljoner euro eller 3 %. För små och medelstora företag gäller det lägre beloppet."
+      }
+    }
+  ]
+}

@@ -62,12 +62,12 @@ scams are left out on purpose.
 ## Snapshot statistics (export 2026-11-30)
 
 The export contains 1,844 incidents, with no duplicate IDs and no invalid rows.
-775 are bundled: 639 provider-linked and 136 similar-technology only. Of these,
+776 are bundled: 642 provider-linked and 134 similar-technology only. Of these,
 203 are unclassified.
 
 | Provider | Total | Developer | Deployer | Implicated | Classified |
 |---|---|---|---|---|---|
-| OpenAI | 211 | 206 | 98 | 146 | 163 |
+| OpenAI | 211 | 206 | 99 | 146 | 163 |
 | Meta (incl. Facebook/Instagram) | 238 | 104 | 98 | 173 | 192 |
 | Google (excl. YouTube, Waymo) | 119 | 109 | 72 | 75 | 102 |
 | Microsoft (excl. GitHub) | 57 | 46 | 34 | 26 | 55 |
@@ -76,6 +76,7 @@ The export contains 1,844 incidents, with no duplicate IDs and no invalid rows.
 | Perplexity | 13 | 12 | 7 | 10 | 12 |
 | GitHub | 12 | 1 | 1 | 11 | 7 |
 | DeepSeek | 9 | 6 | 3 | 7 | 6 |
+| Alibaba Cloud (Qwen) | 4 | 4 | 2 | 2 | 4 |
 | Zoom | 7 | 1 | 0 | 7 | 7 |
 | Mistral AI | 5 | 4 | 3 | 4 | 5 |
 | Midjourney | 4 | 3 | 1 | 0 | 4 |
@@ -86,7 +87,7 @@ The export contains 1,844 incidents, with no duplicate IDs and no invalid rows.
 
 Product-level matches: ChatGPT 137, Claude 48, Gemini 49, Meta AI 28,
 Microsoft 365 Copilot 17, Perplexity 13, DALL·E/OpenAI image tools 11,
-DeepSeek 9. GitHub Copilot has 0 because AIID mostly records a generic
+DeepSeek 9, Qwen 2. GitHub Copilot has 0 because AIID mostly records a generic
 "Copilot", which is attributed to Microsoft.
 
 ## Using the module (server-side only)
