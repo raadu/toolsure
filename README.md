@@ -93,3 +93,7 @@ npm run dev                  # http://localhost:3000
 ### Project plan
 
 The full implementation plan is in [docs/PLAN.md](docs/PLAN.md). It covers the architecture, how sensitive data is detected, the AI prompt design and the verification steps.
+
+### Credits
+
+The AI tool icons in `public/tools/` come from [LobeHub Icons](https://github.com/lobehub/lobe-icons) (MIT license, see `public/tools/LICENSE.txt`). The logos are trademarks of their owners and are used only to identify each tool.

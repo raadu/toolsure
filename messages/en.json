@@ -269,8 +269,19 @@
     },
     "tools": {
       "title": "Pick AI tools used by your company",
-      "body": "This step is being built next. Your filtered policy is kept in this browser tab until you close it.",
+      "intro": "Choose the AI tools that are used in your company. You can choose several.",
+      "legend": "AI tools",
+      "selected": "{count} selected",
+      "noneSelected": "Choose at least one tool to continue.",
+      "next": "Next step",
+      "nextInfo": "In the next step, the chosen tools are checked against your filtered policy and EU rules, and you get a report with risks and safer alternatives.",
       "back": "Back to review"
+    },
+    "report": {
+      "title": "Your risk report",
+      "body": "The report is built in the next step. Your choices are kept in this browser tab until you close it.",
+      "tools": "Chosen tools",
+      "back": "Back to tools"
     }
   },
   "notFound": {
