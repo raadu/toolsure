@@ -163,5 +163,112 @@
   "notFound": {
     "title": "Page not found",
     "back": "Go to home page"
+  },
+  "incidents": {
+    "heading": "Recorded AI incidents",
+    "intro": "Real events from a public database that may be relevant to this tool. They show what can go wrong – not what will happen to you.",
+    "riskCategoriesLabel": "Type of risk",
+    "riskCategories": {
+      "privacy": "Privacy and personal data",
+      "security": "Security",
+      "reliability": "Errors and unreliable answers",
+      "misinformation": "False or misleading information",
+      "harmful-content": "Harmful content",
+      "discrimination": "Unfair treatment and bias",
+      "malicious-use": "Misuse by bad actors",
+      "human-interaction": "Over-reliance and manipulation",
+      "socioeconomic": "Jobs and society",
+      "safety": "Physical safety",
+      "unknown": "Not classified"
+    },
+    "matchLevel": {
+      "product": {
+        "label": "Same product",
+        "description": "The incident names this exact product."
+      },
+      "provider": {
+        "label": "Same provider, other product",
+        "description": "The incident involves the same company, but not this product."
+      },
+      "similar": {
+        "label": "Similar technology from another vendor",
+        "description": "Another company's tool of the same kind was involved."
+      }
+    },
+    "providerRole": {
+      "developer": "{provider} developed the system",
+      "deployer": "{provider} used the system",
+      "implicated": "A system from {provider} was involved"
+    },
+    "unknownProvider": "the provider",
+    "relationshipLabel": "Connection to this tool",
+    "reasonsLabel": "Why this is relevant",
+    "reasons": {
+      "product": "The incident names {product}.",
+      "provider-role": "{provider} is involved in the incident.",
+      "similar-technology": "It involves the same kind of technology: {technologies}.",
+      "usage-technology": "Your planned use involves {technologies}.",
+      "risk-category": "It concerns risks that matter for your use: {categories}.",
+      "usage-terms": "It mentions things from your description of use: {terms}.",
+      "sector": "It happened in a sector like yours: {sectors}."
+    },
+    "technologies": {
+      "llm": "AI chat and text generation",
+      "agent": "AI agents that act on their own",
+      "image": "image generation",
+      "voice": "voice AI",
+      "transcription": "transcription and meeting notes"
+    },
+    "unknownDate": "Date unknown",
+    "source": "View source at AI Incident Database",
+    "sourceAriaLabel": "View incident {id} at AI Incident Database (opens in a new tab)",
+    "mitigation": {
+      "heading": "Suggested mitigation (ToolSure)",
+      "note": "This is ToolSure's own suggestion and not part of the source.",
+      "items": {
+        "privacy": "Do not enter personal data or client details. Choose a plan where your data is not used for training, and sign a data processing agreement (DPA).",
+        "security": "Turn on single sign-on and two-factor login, limit who has access, and never paste passwords or API keys.",
+        "reliability": "Have a person check every answer before it is used, especially facts, figures and legal or financial content.",
+        "misinformation": "Check claims against a reliable source before you share or publish them.",
+        "harmful-content": "Review generated content before it reaches clients or the public, and use the tool's safety filters.",
+        "discrimination": "Do not let the tool make decisions about people on its own, for example in hiring. A person should always decide and be able to explain why.",
+        "malicious-use": "Train staff to recognize AI-made fraud, such as fake voices or emails, and confirm unusual requests through another channel.",
+        "human-interaction": "Make clear that it is AI, and do not let staff or clients rely on it for important advice without a person involved.",
+        "socioeconomic": "Tell staff how AI will be used in their work, and involve them before you change roles or routines.",
+        "safety": "Do not use the tool where errors could cause physical harm without strict human control."
+      }
+    },
+    "dataQualityLabel": "About the data",
+    "dataQualityNotes": {
+      "no-recorded-incidents": "No recorded incidents is not evidence of safety. The database only contains events that were reported and registered.",
+      "few-incidents": "Only a few incidents are recorded. That says little about how safe the tool is.",
+      "many-unclassified": "Many of these incidents have not been classified yet, so their risk type may be missing.",
+      "provider-level-only": "No incident names this exact product. The ones shown involve {provider} and may not apply to the product or plan you use.",
+      "broad-provider-scope": "{provider} makes many different products. Incidents with one of them do not automatically apply to the others.",
+      "unknown-subject": "We could not link this tool to a provider in the database, so the results may be incomplete."
+    },
+    "limitations": {
+      "title": "Limitations of this data",
+      "items": [
+        "The database does not include every AI incident. Many are never reported.",
+        "The number of incidents is not a failure rate. Large, well-known tools get more media attention, so tools cannot be compared by count.",
+        "Some incidents are not fully classified, so their risk type may be missing or incomplete.",
+        "An incident involving a provider does not automatically apply to every product or plan from that provider.",
+        "Past incidents show what could go wrong. They do not predict what will happen.",
+        "This is guidance, not a certification that you comply with the law.",
+        "An incident is not proof that a provider is unsafe in general."
+      ]
+    },
+    "attribution": {
+      "text": "Incident data: {source} (Responsible AI Collaborative), {license}",
+      "source": "AI Incident Database",
+      "license": "CC BY-SA 4.0",
+      "terms": "Terms of use",
+      "newTab": "(opens in a new tab)"
+    },
+    "empty": {
+      "title": "No recorded incidents found",
+      "text": "We found no incidents in the database that match this tool. That does not mean the tool is safe – only that nothing has been recorded."
+    }
   }
 }

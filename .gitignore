@@ -42,3 +42,6 @@ next-env.d.ts
 
 # allow the example env file
 !.env.example
+
+# AIID export downloads (npm run import:aiid -- --download)
+/.cache

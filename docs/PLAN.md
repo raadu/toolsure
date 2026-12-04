@@ -131,6 +131,8 @@ Findings:
 - [OECD AI Incidents Monitor](https://oecd.ai/en/incidents-methodology) is browsable, but I found no public API.
 - [NIST NVD CVE API 2.0](https://nvd.nist.gov/developers/start-here) is a real open API for **security vulnerabilities**. It is free, and without a key it allows 5 requests per 30 s. A free key allows 50.
 
+> **Implemented (AIID part):** see [INCIDENTS.md](INCIDENTS.md). `data/aiid-incidents.json` is generated from the AIID weekly Excel export by `npm run import:aiid`. Querying, ranking and evidence profiles are in `lib/knowledge/incidents.ts`, and the prompt context and citation checks are in `lib/knowledge/incident-context.ts`. Incident IDs use the format `AIID-<n>`.
+
 Recommended hybrid (still no DB):
 1. **`data/incidents.json`**: a curated snapshot of ~40–60 incidents, built from an AIID snapshot export, OECD AIM and regulator decisions (e.g. Italian Garante actions against OpenAI and DeepSeek, company data leaks via chatbots). Each entry has `{id, date, tools[], vendor, type (data leak / GDPR fine / ban / security flaw / misuse), jurisdiction, summary_sv, summary_en, sourceUrl}`. A small script `scripts/import-aiid.ts` filters the AIID snapshot by the vendors in the catalog, so refreshing is one command. Every incident is checked against its source while curating.
 2. **Live security lookup**: `/api/analyze` queries the **NVD CVE API** by tool/vendor keyword and keeps the 3 most recent high-severity CVEs per tool. Results are cached with Next.js `fetch(..., { next: { revalidate: 86400 } })`, which uses Vercel's built-in cache with no DB. The lookup has a 4 s timeout and silently falls back to the snapshot, so the demo never breaks.
