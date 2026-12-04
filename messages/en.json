@@ -361,9 +361,12 @@
       "copy": "Copy as text",
       "copied": "Report copied",
       "back": "Back to tools",
-      "otherLanguage": "This report was created in Swedish. Start a new check to get it in English.",
       "cleared": "Your file and the filtered text have been removed from this browser. Only the report is kept until you close the tab.",
-      "newCheck": "Start a new check"
+      "newCheck": "Start a new check",
+      "translation": {
+        "working": "Translating the report into English …",
+        "failed": "The report could not be translated right now, so it is shown in Swedish."
+      }
     }
   },
   "notFound": {

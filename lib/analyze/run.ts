@@ -90,7 +90,7 @@ export async function analyze(request: AnalyzeRequest, deps: AnalyzeDeps): Promi
   const system = systemPrompt(lang);
   const fixed = [system, toolsBlock(tools), regs.block, incidents.block, cveBlock(tools, cves, cveOk)];
   const maxTokens = outputTokens(tools.length);
-  const policyTokens = TOKEN_BUDGET - maxTokens - SCHEMA_TOKENS - estimateTokens(fixed.join("\n\n")) - 60;
+  const policyTokens = TOKEN_BUDGET - maxTokens - SCHEMA_TOKENS - estimateTokens(fixed.join("\n\n")) - 140; // 140: the task line with the language rule
   const policy = policyExcerpt(
     request.policyText,
     Math.max(POLICY_MIN_CHARS, Math.min(POLICY_MAX_CHARS, Math.floor(policyTokens * 3.3))),
@@ -107,6 +107,7 @@ export async function analyze(request: AnalyzeRequest, deps: AnalyzeDeps): Promi
         vulnerabilities: fixed[4],
         policy: policy.text,
         policyTrimmed: policy.trimmed,
+        locale: lang,
       }),
     },
   ];
