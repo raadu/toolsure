@@ -187,6 +187,12 @@ export const PROVIDERS: readonly ProviderDefinition[] = [
     aliases: ["deepseek", { prefix: "deepseek-" }],
   },
   {
+    id: "alibaba",
+    name: "Alibaba Cloud",
+    aliases: ["alibaba", "alibaba-cloud", "alibaba-group", "qwen", { prefix: "qwen" }, "tongyi-qianwen"],
+    scopeNote: "Includes Qwen (Tongyi Qianwen). Other Alibaba services, such as Amap, are not counted.",
+  },
+  {
     id: "perplexity",
     name: "Perplexity",
     aliases: ["perplexity", "perplexity.ai", { prefix: "perplexity-" }],
@@ -324,6 +330,14 @@ export const TOOLS: readonly ToolDefinition[] = [
     name: "DeepSeek",
     providerId: "deepseek",
     aliases: ["deepseek", { prefix: "deepseek-" }],
+    technologies: ["llm"],
+  },
+  {
+    id: "qwen",
+    name: "Qwen",
+    providerId: "alibaba",
+    // "qwen2.5-coder-32b-instruct" and similar model slugs. "qwen-users" is skipped by GENERIC_SUFFIXES.
+    aliases: ["qwen", { prefix: "qwen" }, "tongyi-qianwen", "qwen-chat"],
     technologies: ["llm"],
   },
   {

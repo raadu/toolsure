@@ -10,7 +10,8 @@
     "test": "vitest run",
     "typecheck": "next typegen && tsc --noEmit",
     "import:aiid": "tsx scripts/import-aiid.ts",
-    "demo:incidents": "tsx scripts/demo-incidents.ts"
+    "demo:incidents": "tsx scripts/demo-incidents.ts",
+    "demo:regulations": "tsx scripts/demo-regulations.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

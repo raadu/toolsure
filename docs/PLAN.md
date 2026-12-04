@@ -124,6 +124,8 @@ A short summary of each relevant provision (sv + en), with the article number an
 - National guidance: IMY (the Swedish Authority for Privacy Protection) and EDPB statements on generative AI.
 - About 25–30 entries. The application dates are checked against official sources while curating, since the AI Act timeline has been subject to amendments.
 
+> **Implemented:** 19 entries in `data/regulations.json`, checked 2026-12-04, see [REGULATIONS.md](REGULATIONS.md). The AI Act dates are as amended by Regulation (EU) 2026/1744 (high-risk Annex III from 2 December 2027). IMY and EDPB guidance are not included yet.
+
 ### 5b. Recent incidents database (security, risk, EU violations)
 Findings:
 - [AI Incident Database (AIID)](https://incidentdatabase.ai/research/snapshots/) is open and publishes full database snapshots (latest is from Aug 2026).
@@ -217,7 +219,7 @@ toolsure/
 3. **Free trial: upload and review (PDF only) ✅**: a wide upload button, Next step, and a note on what comes next. The PDF is read in the browser with `unpdf` (pdf.js). The sensitive-data engine is in `lib/redact/` (layers 1–3 + strict mode). The review screen has clickable marks, select-to-hide, words to always hide, a strict switch, a "what will be sent" view and consent. State is kept in sessionStorage. It is tested against the demo policies in `/demo`. Word/TXT/paste come later.
 3b. **Redaction**: done as part of step 3.
 4. **Tool selection ✅**: six common AI tools in `data/tools.ts`, shown as selectable cards with icon and name: ChatGPT, Microsoft Copilot, Google Gemini and Claude (US), plus DeepSeek and Qwen (China). At least one must be picked. The choice is kept in sessionStorage, and step 4 of the wizard is a "coming soon" report placeholder that lists the chosen tools. Icons are from LobeHub Icons (MIT), see `public/tools/LICENSE.txt`. The search, categories, plan dropdown and "add your own tool" come later, together with the tool facts for the risk analysis.
-5. **Knowledge base (≈1.5 h)**: curate `regulations.json` and `incidents.json` with sources, plus the NVD lookup with cache and fallback. *This can run in parallel if a teammate takes it.*
+5. **Knowledge base ✅**: incidents from the AI Incident Database (PR #5, see [INCIDENTS.md](INCIDENTS.md)), now also covering Alibaba/Qwen so all six tool cards get evidence. EU rules in `data/regulations.json` with selection, prompt block and citation checks in `lib/knowledge/regulations.ts` (see [REGULATIONS.md](REGULATIONS.md)); AI Act dates follow the Digital Omnibus, Regulation (EU) 2026/1744. The live NVD lookup moves to step 6, since it runs inside the AI route.
 6. **AI route (≈1.5 h)**: grounded prompt, Groq call, zod validation and retry, citation verification, error handling.
 7. **Report UI (≈1.5 h)**: summary, per-tool cards, incidents, regulation chips, print CSS, copy-as-Markdown.
 8. **Polish (≈1 h)**: translations complete, responsive pass, a11y pass (keyboard plus axe), loading and error states, README.
