@@ -83,11 +83,13 @@ export function UploadStep({
           className={cn(
             "group flex min-h-56 w-full flex-col items-center justify-center gap-4 rounded-xl border-2 border-dashed px-6 py-10 text-center transition-colors outline-none",
             "focus-visible:border-primary focus-visible:ring-4 focus-visible:ring-ring/40",
-            dragging ? "border-primary bg-accent" : "border-input bg-card hover:border-primary hover:bg-accent/50",
+            dragging
+              ? "dark-hover border-brand bg-brand"
+              : "border-input bg-card enabled:hover:border-brand enabled:hover:bg-brand",
             reading && "cursor-wait opacity-80",
           )}
         >
-          <span className="flex size-14 items-center justify-center rounded-xl bg-primary text-primary-foreground transition-transform group-hover:-translate-y-0.5">
+          <span className="flex size-14 items-center justify-center rounded-xl bg-brand text-brand-foreground transition group-enabled:group-hover:-translate-y-0.5 group-enabled:group-hover:bg-cta group-enabled:group-hover:text-brand group-[.dark-hover]:bg-cta group-[.dark-hover]:text-brand">
             {reading ? (
               <Loader2 aria-hidden="true" className="size-8 motion-safe:animate-spin" />
             ) : (
@@ -95,12 +97,14 @@ export function UploadStep({
             )}
           </span>
           <span className="flex flex-col gap-1">
-            <span className="font-heading text-xl font-semibold text-balance sm:text-2xl">
+            <span className="font-heading text-xl font-semibold text-balance transition-colors group-enabled:group-hover:text-brand-foreground group-[.dark-hover]:text-brand-foreground sm:text-2xl">
               {dragging ? t.dropActive : t.dropTitle}
             </span>
-            <span className="text-lg text-pretty text-muted-foreground">{t.dropText}</span>
+            <span className="text-lg text-pretty text-muted-foreground transition-colors group-enabled:group-hover:text-brand-foreground/85 group-[.dark-hover]:text-brand-foreground/85">
+              {t.dropText}
+            </span>
           </span>
-          <span className="text-sm text-muted-foreground">
+          <span className="text-sm text-muted-foreground transition-colors group-enabled:group-hover:text-brand-foreground/75 group-[.dark-hover]:text-brand-foreground/75">
             {reading ? fmt(t.reading, { name: status.name }) : t.dropHint}
           </span>
         </button>
@@ -128,7 +132,7 @@ export function UploadStep({
       )}
 
       <div className="flex flex-col gap-3">
-        <Button size="lg" className="w-full sm:w-auto sm:self-start" disabled={!doc || reading} onClick={onNext}>
+        <Button size="lg" variant="brand" className="w-full sm:w-auto sm:self-start" disabled={!doc || reading} onClick={onNext}>
           {t.next}
           <ArrowRight aria-hidden="true" data-icon="inline-end" />
         </Button>

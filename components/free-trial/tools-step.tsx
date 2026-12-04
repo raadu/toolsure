@@ -90,7 +90,7 @@ export function ToolsStep({
 
       <div className="flex flex-col gap-4">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-          <Button size="lg" className="order-1 sm:order-2" disabled={selected.length === 0} onClick={onNext}>
+          <Button size="lg" variant="brand" className="order-1 sm:order-2" disabled={selected.length === 0} onClick={onNext}>
             {t.next}
             <ArrowRight aria-hidden="true" data-icon="inline-end" />
           </Button>

@@ -36,8 +36,8 @@ export function Stepper({
                 aria-hidden="true"
                 className={cn(
                   "flex size-7 shrink-0 items-center justify-center rounded-full border text-xs font-semibold tabular-nums",
-                  active && !done && "border-primary bg-primary text-primary-foreground",
-                  done && "border-primary/40 text-primary",
+                  active && !done && "border-brand bg-brand text-brand-foreground",
+                  done && "border-brand bg-brand text-brand-foreground",
                   !active && !done && "border-border text-muted-foreground",
                 )}
               >
@@ -59,7 +59,7 @@ export function Stepper({
             <li key={step} aria-current={active ? "step" : undefined} className="relative">
               <div
                 aria-hidden="true"
-                className={cn("mb-3 h-0.5 rounded-full", i <= currentIndex ? "bg-primary" : "bg-border")}
+                className={cn("mb-3 h-0.5 rounded-full", i <= currentIndex ? "bg-brand" : "bg-border")}
               />
               {clickable ? (
                 <button

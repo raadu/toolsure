@@ -149,7 +149,7 @@ export function ReviewStep(props: Props) {
             <ArrowLeft aria-hidden="true" data-icon="inline-start" />
             {t.back}
           </Button>
-          <Button size="lg" className="order-1 sm:order-2" disabled={!props.consent} onClick={props.onContinue}>
+          <Button size="lg" variant="brand" className="order-1 sm:order-2" disabled={!props.consent} onClick={props.onContinue}>
             {t.continue}
             <ArrowRight aria-hidden="true" data-icon="inline-end" />
           </Button>
