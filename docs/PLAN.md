@@ -212,8 +212,8 @@ toolsure/
 ## 8. Build order (one-day timeline)
 1. **Setup (≈45 min)**: `create-next-app` (TS, Tailwind, App Router, ESLint), shadcn init, built-in i18n with sv/en, base layout and header. `git init`, `gh repo create toolsure --public --source . --push`. Connect Vercel to the repo and add `GROQ_API_KEY`.
 2. **Landing page (≈1.5 h)**: a scrolling product page with a hero and a "Try it for free" button (links to `/free-trial`), who it is for and why, benefits and how it works, and the team. Fonts: Atkinson Hyperlegible Next for body text, Familjen Grotesk for headings. `/free-trial` is a placeholder until the trial flow is designed.
-2b. **Free trial: upload and parsing (≈1 h)**: designed separately. Wizard step 1 with PDF/DOCX/TXT/paste, plus the sample policy.
-3. **Redaction (≈2 h)**: the pattern, financial and company-term layers, Luhn, the strictness switch, and the highlighted review UI with toggles and manual redaction, plus unit tests (Vitest).
+3. **Free trial: upload and review (PDF only) ✅**: a wide upload button, Next step, and a note on what comes next. The PDF is read in the browser with `unpdf` (pdf.js). The sensitive-data engine is in `lib/redact/` (layers 1–3 + strict mode). The review screen has clickable marks, select-to-hide, words to always hide, a strict switch, a "what will be sent" view and consent. State is kept in sessionStorage. It is tested against the demo policies in `/demo`. Word/TXT/paste come later.
+3b. **Redaction**: done as part of step 3.
 4. **Tool catalog and selection (≈1 h)**: `tools.json`, a searchable grid, and plan/usage inputs.
 5. **Knowledge base (≈1.5 h)**: curate `regulations.json` and `incidents.json` with sources, plus the NVD lookup with cache and fallback. *This can run in parallel if a teammate takes it.*
 6. **AI route (≈1.5 h)**: grounded prompt, Groq call, zod validation and retry, citation verification, error handling.
