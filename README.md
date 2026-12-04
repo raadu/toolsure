@@ -23,9 +23,9 @@ ToolSure gives a company admin, for example in HR or IT, a clear risk report in 
 
 ### How it works
 
-1. **Upload your company policy.** A PDF or Word document, or pasted text.
+1. **Upload your company policy** as a PDF. It is read in your browser and never uploaded as a file.
 2. **Check what will be shared.** ToolSure automatically hides sensitive information such as names, personal ID numbers, contact details and financial figures like budgets or profit. You see exactly what is hidden and can adjust it.
-3. **Pick the AI tools you use** from a ready-made list.
+3. **Pick the AI tools you use** from a ready-made list (up to three per report in this demo).
 4. **Get your report.** For each tool you see:
    - a simple risk level: 🔴 High, 🟠 Medium or 🟢 Low
    - **what the risks are**, in plain language
