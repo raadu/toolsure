@@ -143,6 +143,7 @@ export function FreeTrialWizard() {
           ? { title: t.tools.title, intro: t.tools.intro }
           : { title: t.report.title, intro: "" };
 
+  // Ignores ids saved before the tool list changed.
   const chosenTools = state.tools.flatMap((id) => toolById(id) ?? []);
 
   return (
@@ -200,7 +201,7 @@ export function FreeTrialWizard() {
 
       {state.step === "tools" && (
         <ToolsStep
-          selected={state.tools}
+          selected={chosenTools.map((tool) => tool.id)}
           onChange={(tools) => setState((s) => ({ ...s, tools }))}
           onBack={() => goTo("review")}
           onNext={() => goTo("report")}
