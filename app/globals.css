@@ -48,6 +48,9 @@
   --color-secondary: var(--secondary);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-pine-100: var(--pine-100);
+  --color-pine-500: var(--pine-500);
   --color-popover-foreground: var(--popover-foreground);
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
@@ -62,36 +65,58 @@
 }
 
 :root {
-  /* Soft sage page background with one solid, darker sage for cards and panels. */
-  --background: #f2f7ef;
-  --foreground: oklch(0.145 0 0);
-  --card: #dcede0;
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  /* ToolSure brand: calm neutral base with one trust-blue accent. */
-  --primary: oklch(0.48 0.16 258);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.96 0.012 258);
-  --secondary-foreground: oklch(0.3 0.08 258);
-  --muted: #dcede0;
-  --muted-foreground: oklch(0.48 0.01 258);
-  --accent: oklch(0.95 0.025 258);
-  --accent-foreground: oklch(0.3 0.08 258);
+  /*
+   * ToolSure palette: one green scale built from three brand colours.
+   *   Dark   #082c25  primary actions, links, stepper, redaction codes
+   *   Medium #dcede0  cards, panels, "Try it for free"
+   *   Light  #f2f7ef  page background
+   * Text contrast (WCAG AA) is checked against bg, card and accent; the
+   * mid greens (pine-500/600) are for borders, focus and motion, not text.
+   */
+  --pine-25: #f9fbf8;
+  --pine-50: #f2f7ef;
+  --pine-100: #e7f1e8;
+  --pine-200: #dcede0;
+  --pine-250: #cde3d3;
+  --pine-300: #c3d8c8;
+  --pine-400: #a2c4ac;
+  --pine-450: #8db89b;
+  --pine-500: #5a8670;
+  --pine-600: #3f7a63;
+  --pine-800: #164a3d;
+  --pine-950: #082c25;
+  --pine-ink: #0c1f1b;
+  --pine-ink-muted: #4a635a;
+
+  --background: var(--pine-50);
+  --foreground: var(--pine-ink);
+  --card: var(--pine-200);
+  --card-foreground: var(--pine-ink);
+  --popover: var(--pine-25);
+  --popover-foreground: var(--pine-ink);
+  --primary: var(--pine-950);
+  --primary-hover: var(--pine-800);
+  --primary-foreground: var(--pine-50);
+  --secondary: var(--pine-250);
+  --secondary-foreground: var(--pine-950);
+  --muted: var(--pine-200);
+  --muted-foreground: var(--pine-ink-muted);
+  --accent: var(--pine-250);
+  --accent-foreground: var(--pine-950);
   --destructive: oklch(0.577 0.245 27.325);
-  --border: #c3d8c8;
-  --input: #b5c9ba;
-  --ring: oklch(0.55 0.16 258);
-  /* Deep green for "next step" actions, the upload box on hover and the stepper. */
-  --brand: #082c25;
-  --brand-hover: #134a3e;
-  --brand-foreground: #f2f7ef;
-  /* "Try it for free" buttons: solid sage with dark text and a darker edge. */
-  --cta: #dcede0;
-  --cta-hover: #cbe4d1;
-  --cta-border: #8fb79a;
-  --cta-foreground: oklch(0.2 0.02 150);
-  --cta-wave: #5f9e70;
+  --border: var(--pine-300);
+  --input: var(--pine-500);
+  --ring: var(--pine-600);
+  /* Aliases kept for the step-by-step actions. */
+  --brand: var(--primary);
+  --brand-hover: var(--primary-hover);
+  --brand-foreground: var(--primary-foreground);
+  /* "Try it for free" buttons: solid Medium with dark text and a darker edge. */
+  --cta: var(--pine-200);
+  --cta-hover: var(--pine-250);
+  --cta-border: var(--pine-450);
+  --cta-foreground: var(--pine-950);
+  --cta-wave: var(--pine-600);
   /* Risk levels: always shown together with an icon and a text label. */
   --risk-high: oklch(0.52 0.2 27);
   --risk-high-bg: oklch(0.96 0.03 27);
@@ -238,10 +263,10 @@
 
 @keyframes cta-wave {
   from {
-    box-shadow: 0 0 0 0 color-mix(in oklch, var(--cta-wave) 55%, transparent);
+    box-shadow: 0 0 0 0 color-mix(in oklch, var(--wave-color, var(--cta-wave)) 55%, transparent);
   }
   to {
-    box-shadow: 0 0 0 18px color-mix(in oklch, var(--cta-wave) 0%, transparent);
+    box-shadow: 0 0 0 18px color-mix(in oklch, var(--wave-color, var(--cta-wave)) 0%, transparent);
   }
 }
 

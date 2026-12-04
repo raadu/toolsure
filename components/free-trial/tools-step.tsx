@@ -55,7 +55,7 @@ export function ToolsStep({
                   className={cn(
                     "relative flex h-full min-h-24 cursor-pointer items-center gap-4 rounded-xl border bg-card p-4 pr-12 text-left transition-colors sm:min-h-36 sm:flex-col sm:items-start sm:justify-center sm:p-5",
                     "has-focus-visible:ring-4 has-focus-visible:ring-ring/40",
-                    on ? "border-primary bg-accent/60 ring-1 ring-primary" : "border-border hover:border-foreground/30",
+                    on ? "border-primary bg-accent ring-1 ring-primary" : "border-border hover:border-pine-500 hover:bg-pine-100",
                   )}
                 >
                   <input

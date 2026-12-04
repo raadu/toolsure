@@ -1,12 +1,7 @@
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { buttonVariants } from "@/components/ui/button";
-import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
-import { cn } from "@/lib/utils";
 import { SectionHeading } from "./section-heading";
 
-export function Benefits({ locale, dict }: { locale: Locale; dict: Dictionary["home"]["benefits"] }) {
+export function Benefits({ dict }: { dict: Dictionary["home"]["benefits"] }) {
   const [lead, ...rest] = dict.items;
 
   return (
@@ -55,19 +50,6 @@ export function Benefits({ locale, dict }: { locale: Locale; dict: Dictionary["h
           </ol>
         </div>
 
-        <div className="reveal mt-20 flex flex-col items-start gap-6 border-t pt-12 sm:mt-28 sm:flex-row sm:items-center sm:justify-between">
-          <p className="max-w-xl text-2xl font-semibold tracking-tight text-balance sm:text-3xl">{dict.cta.title}</p>
-          <Link
-            href={`/${locale}/free-trial`}
-            className={cn(
-              buttonVariants({ size: "lg" }),
-              "cta-wave w-full border-cta-border bg-cta font-semibold text-cta-foreground hover:bg-cta-hover sm:w-auto",
-            )}
-          >
-            {dict.cta.button}
-            <ArrowRight aria-hidden="true" data-icon="inline-end" />
-          </Link>
-        </div>
       </div>
     </section>
   );
