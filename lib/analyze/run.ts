@@ -4,8 +4,8 @@
  * anything it was not given. Dependencies are injectable for tests.
  */
 import { AI_TOOLS } from "@/data/tools";
-import { citeUrl } from "@/lib/knowledge/aiid-catalog";
 import { buildIncidentContext, citationId } from "@/lib/knowledge/incident-context";
+import { incidentIndex, type RankedIncident } from "@/lib/knowledge/incidents";
 import { buildRegulationContext, type Lang } from "@/lib/knowledge/regulations";
 import { GroqError, type GroqResult } from "./errors";
 import type { Cve } from "./nvd";
@@ -37,13 +37,14 @@ export type SourceRegulation = {
   summary: string;
   url: string;
 };
-export type SourceIncident = { id: string; date: string; title: string; url: string; matchLevel: string };
+/** The incidents the model was given for one tool, for the incident evidence list. */
+export type ToolIncidents = { providerName: string | null; ranked: RankedIncident[] };
 
 export type AnalyzeResult = {
   report: Report;
   sources: {
     regulations: SourceRegulation[];
-    incidents: Record<string, SourceIncident[]>;
+    incidents: Record<string, ToolIncidents>;
     cves: Record<string, Cve[]>;
   };
   meta: {
@@ -160,13 +161,10 @@ export async function analyze(request: AnalyzeRequest, deps: AnalyzeDeps): Promi
       incidents: Object.fromEntries(
         ids.map((id) => [
           id,
-          (incidents.byTool[id] ?? []).map((r) => ({
-            id: citationId(r.incident.id),
-            date: r.incident.date,
-            title: r.incident.title,
-            url: citeUrl(r.incident.id),
-            matchLevel: r.matchLevel,
-          })),
+          {
+            providerName: incidentIndex.getEvidenceProfile(id, { subjectType: "tool" }).subject.providerName ?? null,
+            ranked: incidents.byTool[id] ?? [],
+          },
         ]),
       ),
       cves,

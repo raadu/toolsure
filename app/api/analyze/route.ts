@@ -37,7 +37,11 @@ export async function POST(request: Request) {
   }
 
   try {
-    const result = await analyze(parsed.data, { groq: groqJson, lookupCves });
+    const result = await analyze(parsed.data, {
+      // Stop the AI call if the visitor leaves, so the free quota is not spent for nothing.
+      groq: (options) => groqJson({ ...options, signal: request.signal }),
+      lookupCves,
+    });
     return Response.json(result, { headers: { "Cache-Control": "no-store" } });
   } catch (error) {
     if (error instanceof GroqError) {
