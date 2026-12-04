@@ -287,5 +287,112 @@
   "notFound": {
     "title": "Sidan hittades inte",
     "back": "Till startsidan"
+  },
+  "incidents": {
+    "heading": "Kända AI-incidenter",
+    "intro": "Verkliga händelser från en öppen databas som kan vara relevanta för verktyget. De visar vad som kan gå fel – inte vad som kommer att hända er.",
+    "riskCategoriesLabel": "Typ av risk",
+    "riskCategories": {
+      "privacy": "Integritet och personuppgifter",
+      "security": "Säkerhet",
+      "reliability": "Fel och opålitliga svar",
+      "misinformation": "Falsk eller vilseledande information",
+      "harmful-content": "Skadligt innehåll",
+      "discrimination": "Orättvis behandling",
+      "malicious-use": "Missbruk och bedrägerier",
+      "human-interaction": "Överdriven tillit och manipulation",
+      "socioeconomic": "Jobb och samhälle",
+      "safety": "Fysisk säkerhet",
+      "unknown": "Inte klassad"
+    },
+    "matchLevel": {
+      "product": {
+        "label": "Samma produkt",
+        "description": "Incidenten gäller just den här produkten."
+      },
+      "provider": {
+        "label": "Samma leverantör, annan produkt",
+        "description": "Incidenten gäller samma företag, men inte den här produkten."
+      },
+      "similar": {
+        "label": "Liknande teknik från en annan leverantör",
+        "description": "Ett annat företags verktyg av samma slag var inblandat."
+      }
+    },
+    "providerRole": {
+      "developer": "{provider} utvecklade systemet",
+      "deployer": "{provider} använde systemet",
+      "implicated": "Ett system från {provider} var inblandat"
+    },
+    "unknownProvider": "leverantören",
+    "relationshipLabel": "Koppling till verktyget",
+    "reasonsLabel": "Därför är den relevant",
+    "reasons": {
+      "product": "Incidenten nämner {product}.",
+      "provider-role": "{provider} är inblandad i incidenten.",
+      "similar-technology": "Den gäller samma slags teknik: {technologies}.",
+      "usage-technology": "Ni planerar att använda {technologies}.",
+      "risk-category": "Den gäller risker som spelar roll för er användning: {categories}.",
+      "usage-terms": "Den tar upp sådant ni nämnt om er användning: {terms}.",
+      "sector": "Den inträffade i en bransch som liknar er: {sectors}."
+    },
+    "technologies": {
+      "llm": "AI-chatt och textgenerering",
+      "agent": "AI-agenter som agerar på egen hand",
+      "image": "bildgenerering",
+      "voice": "röst-AI",
+      "transcription": "transkribering och mötesanteckningar"
+    },
+    "unknownDate": "Okänt datum",
+    "source": "Se källan i AI Incident Database",
+    "sourceAriaLabel": "Se incident {id} i AI Incident Database (öppnas i ny flik)",
+    "mitigation": {
+      "heading": "ToolSures förslag på åtgärd",
+      "note": "Det här är ToolSures eget förslag och ingår inte i källan.",
+      "items": {
+        "privacy": "Skriv inte in personuppgifter eller kunduppgifter. Välj en plan där era data inte används för träning, och skriv ett personuppgiftsbiträdesavtal.",
+        "security": "Slå på inloggning via företagskontot och tvåstegsverifiering, begränsa vem som har åtkomst och klistra aldrig in lösenord eller API-nycklar.",
+        "reliability": "Låt en person granska varje svar innan det används, särskilt fakta, siffror och juridiskt eller ekonomiskt innehåll.",
+        "misinformation": "Kontrollera påståenden mot en pålitlig källa innan ni delar eller publicerar dem.",
+        "harmful-content": "Granska genererat innehåll innan det når kunder eller allmänheten, och använd verktygets säkerhetsfilter.",
+        "discrimination": "Låt inte verktyget fatta beslut om människor på egen hand, till exempel vid rekrytering. En person ska alltid besluta och kunna förklara varför.",
+        "malicious-use": "Lär personalen känna igen AI-bedrägerier, som falska röster eller mejl, och bekräfta ovanliga förfrågningar via en annan kanal.",
+        "human-interaction": "Var tydliga med att det är AI, och låt inte personal eller kunder lita på den för viktiga råd utan att en person är inblandad.",
+        "socioeconomic": "Berätta för personalen hur AI ska användas i deras arbete, och involvera dem innan ni ändrar roller eller rutiner.",
+        "safety": "Använd inte verktyget där fel kan orsaka fysisk skada utan noggrann mänsklig kontroll."
+      }
+    },
+    "dataQualityLabel": "Om underlaget",
+    "dataQualityNotes": {
+      "no-recorded-incidents": "Att inga incidenter finns registrerade betyder inte att verktyget är säkert. Databasen innehåller bara händelser som har rapporterats och registrerats.",
+      "few-incidents": "Bara ett fåtal incidenter finns registrerade. Det säger lite om hur säkert verktyget är.",
+      "many-unclassified": "Många av incidenterna är ännu inte klassade, så typen av risk kan saknas.",
+      "provider-level-only": "Ingen incident gäller just den här produkten. De som visas gäller {provider} och behöver inte gälla den produkt eller plan ni använder.",
+      "broad-provider-scope": "{provider} har många olika produkter. En incident med en av dem gäller inte automatiskt de andra.",
+      "unknown-subject": "Vi kunde inte koppla verktyget till en leverantör i databasen, så resultatet kan vara ofullständigt."
+    },
+    "limitations": {
+      "title": "Begränsningar i underlaget",
+      "items": [
+        "Databasen innehåller inte alla AI-incidenter. Många rapporteras aldrig.",
+        "Antalet incidenter är inget mått på hur ofta något går fel. Stora, kända verktyg får mer uppmärksamhet i medier, så verktyg kan inte jämföras utifrån antal.",
+        "Vissa incidenter är inte fullständigt klassade, så typen av risk kan saknas eller vara ofullständig.",
+        "En incident som gäller en leverantör gäller inte automatiskt alla produkter eller planer från den leverantören.",
+        "Tidigare incidenter visar vad som kan gå fel. De förutspår inte vad som kommer att hända.",
+        "Det här är vägledning, inte ett intyg om att ni följer lagen.",
+        "En incident bevisar inte att en leverantör i grunden är osäker."
+      ]
+    },
+    "attribution": {
+      "text": "Incidentdata: {source} (Responsible AI Collaborative), {license}",
+      "source": "AI Incident Database",
+      "license": "CC BY-SA 4.0",
+      "terms": "Användarvillkor",
+      "newTab": "(öppnas i ny flik)"
+    },
+    "empty": {
+      "title": "Inga kända incidenter hittades",
+      "text": "Vi hittade inga incidenter i databasen som matchar verktyget. Det betyder inte att verktyget är säkert – bara att inget har registrerats."
+    }
   }
 }
