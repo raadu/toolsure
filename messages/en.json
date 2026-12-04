@@ -5,7 +5,14 @@
   },
   "header": {
     "home": "ToolSure – go to home page",
-    "skipToContent": "Skip to content"
+    "skipToContent": "Skip to content",
+    "mainNav": "Main menu"
+  },
+  "nav": {
+    "useCases": "Who it's for",
+    "benefits": "Benefits",
+    "team": "Team",
+    "cta": "Try it for free"
   },
   "language": {
     "label": "Language",
@@ -17,9 +24,141 @@
     "privacy": "Sensitive information is removed in your browser before anything is sent. We store nothing."
   },
   "home": {
-    "title": "Are your AI tools safe?",
-    "subtitle": "Upload your policy, choose the AI tools you use and get a clear risk report with safer alternatives – in minutes.",
-    "comingSoon": "Under construction"
+    "hero": {
+      "eyebrow": "AI safety for service companies",
+      "title": "Do you know if your AI tools are safe?",
+      "subtitle": "ToolSure checks the AI tools you use against EU rules and your own company policy. In minutes you get a clear risk report – and safer alternatives.",
+      "cta": "Try it for free",
+      "ctaNote": "No account. Nothing to install.",
+      "scrollHint": "Learn more",
+      "preview": {
+        "label": "Example of a risk report",
+        "title": "Risk report",
+        "hidden": "14 sensitive details hidden before analysis",
+        "rows": [
+          { "tool": "AI chat (free plan)", "risk": "high", "note": "May train on your data" },
+          { "tool": "Meeting assistant", "risk": "medium", "note": "Data stored outside the EU" },
+          { "tool": "AI chat (business plan)", "risk": "low", "note": "EU storage and contract in place" }
+        ],
+        "risk": { "high": "High risk", "medium": "Medium risk", "low": "Low risk" },
+        "alternative": "Safer alternatives suggested for every tool"
+      }
+    },
+    "useCases": {
+      "eyebrow": "Who it's for",
+      "title": "Built for companies that handle other people's data",
+      "intro": "Service companies work with information about clients, candidates and employees every day. When staff start using AI tools, you need to know where that information goes.",
+      "items": [
+        {
+          "id": "consulting",
+          "title": "Consultancies",
+          "why": "Consultants paste client material into AI tools. You need to show clients their information is protected."
+        },
+        {
+          "id": "it",
+          "title": "IT and service providers",
+          "why": "Coding assistants read your clients' source code. Supply-chain security is your responsibility."
+        },
+        {
+          "id": "agency",
+          "title": "Marketing and communication agencies",
+          "why": "Text and image tools see client briefs and unpublished campaigns."
+        },
+        {
+          "id": "recruitment",
+          "title": "Recruitment and staffing",
+          "why": "CVs are personal data, and AI used in hiring counts as high-risk under the EU AI Act."
+        },
+        {
+          "id": "finance",
+          "title": "Accounting and legal",
+          "why": "Financial figures and confidential cases need extra care."
+        },
+        {
+          "id": "hr",
+          "title": "HR and management in any company",
+          "why": "You own the policy and are responsible for making sure staff understand AI well enough."
+        }
+      ],
+      "whyNow": {
+        "title": "Why now?",
+        "items": [
+          {
+            "title": "Your staff already use AI",
+            "text": "Often without IT or management knowing which tools, or which data, are involved."
+          },
+          {
+            "title": "New EU rules apply",
+            "text": "Among other things, the AI Act requires staff to have sufficient AI literacy. GDPR still applies in full."
+          },
+          {
+            "title": "Clients are asking",
+            "text": "More and more clients want to know how you use AI before they sign a contract."
+          }
+        ]
+      }
+    },
+    "benefits": {
+      "eyebrow": "Why ToolSure",
+      "title": "Easy to use. Built to protect your data.",
+      "intro": "What normally takes weeks of research, ToolSure does in minutes – no legal or IT expertise needed.",
+      "items": [
+        {
+          "id": "privacy",
+          "title": "Privacy first",
+          "text": "Names, ID numbers, contact details and financial figures are hidden in your browser before anything is sent. You see exactly what is shared."
+        },
+        {
+          "id": "policy",
+          "title": "Based on your own policy",
+          "text": "No generic advice. Each tool is assessed against the rules your company has set."
+        },
+        {
+          "id": "regulations",
+          "title": "EU rules built in",
+          "text": "GDPR, the AI Act and NIS2, with references to the right article, explained in plain language."
+        },
+        {
+          "id": "incidents",
+          "title": "Real incidents",
+          "text": "See data leaks, fines and bans involving the tools you use – always with a source."
+        },
+        {
+          "id": "alternatives",
+          "title": "Safer alternatives",
+          "text": "Concrete suggestions for what to switch to and which steps to take next."
+        },
+        {
+          "id": "fast",
+          "title": "Done in minutes",
+          "text": "No account and nothing to install. Works in Swedish and English, on desktop and mobile."
+        }
+      ],
+      "steps": {
+        "title": "It's this simple",
+        "items": [
+          { "title": "Upload your policy", "text": "PDF, Word or pasted text." },
+          { "title": "Check what is shared", "text": "Sensitive details are hidden automatically." },
+          { "title": "Pick your AI tools", "text": "From a ready-made list." },
+          { "title": "Get your report", "text": "Risks, rules and safer alternatives." }
+        ]
+      },
+      "cta": {
+        "title": "Ready to see how safe your AI tools are?",
+        "button": "Try it for free"
+      }
+    },
+    "team": {
+      "eyebrow": "Team",
+      "title": "The people behind ToolSure",
+      "linkedin": "LinkedIn profile of {name}",
+      "email": "Send an email to {name}"
+    }
+  },
+  "freeTrial": {
+    "title": "Free trial",
+    "body": "This is where you will soon upload your policy and get a risk report. The page is under construction.",
+    "back": "Back to home page"
   },
   "notFound": {
     "title": "Page not found",
