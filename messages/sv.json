@@ -1,0 +1,28 @@
+{
+  "meta": {
+    "title": "ToolSure – Är era AI-verktyg säkra?",
+    "description": "Kontrollera om företagets AI-verktyg följer EU:s regler och er egen policy, och hitta säkrare alternativ."
+  },
+  "header": {
+    "home": "ToolSure – till startsidan",
+    "skipToContent": "Hoppa till innehållet"
+  },
+  "language": {
+    "label": "Språk",
+    "sv": "Svenska",
+    "en": "English"
+  },
+  "footer": {
+    "disclaimer": "ToolSure ger vägledning, inte juridisk rådgivning. Stäm alltid av viktiga beslut med ert dataskyddsombud eller en jurist.",
+    "privacy": "Känsliga uppgifter tas bort i din webbläsare innan något skickas. Vi sparar ingenting."
+  },
+  "home": {
+    "title": "Är era AI-verktyg säkra?",
+    "subtitle": "Ladda upp er policy, välj de AI-verktyg ni använder och få en tydlig riskrapport med säkrare alternativ – på några minuter.",
+    "comingSoon": "Under uppbyggnad"
+  },
+  "notFound": {
+    "title": "Sidan hittades inte",
+    "back": "Till startsidan"
+  }
+}

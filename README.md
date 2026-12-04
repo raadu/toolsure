@@ -63,9 +63,9 @@ Small and medium-sized service companies in the EU, such as consultancies, agenc
 
 | Area | Choice |
 |---|---|
-| Framework | Next.js (App Router), TypeScript |
+| Framework | Next.js 16 (Active LTS, App Router), TypeScript |
 | UI | Tailwind CSS, shadcn/ui, responsive and WCAG 2.1 AA |
-| Languages | next-intl. Swedish (`/sv`) is the default, and English (`/en`) is also available |
+| Languages | Next.js built-in i18n (`proxy.ts`, `app/[lang]`, JSON dictionaries in `messages/`). Swedish (`/sv`) is the default, and English (`/en`) is also available |
 | AI | [Groq](https://groq.com) free tier (Llama 3.3 70B) through one stateless API route |
 | Data sources | Curated EU regulation summaries, a curated AI-incident snapshot, and the live [NVD CVE API](https://nvd.nist.gov/developers/start-here) |
 | Hosting | Vercel (free tier) |
