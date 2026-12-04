@@ -4,6 +4,8 @@
 
 🇸🇪 Available in Swedish and English.
 
+**Try it live: https://toolsure.vercel.app**
+
 ---
 
 ## The problem
@@ -86,6 +88,21 @@ npm run dev                  # http://localhost:3000
 | `GROQ_API_KEY` | Yes | Free key from https://console.groq.com |
 | `NVD_API_KEY` | No | Raises the NVD rate limit |
 | `GROQ_MODEL` | No | Defaults to `openai/gpt-oss-120b` |
+
+### Demo script (about 3 minutes)
+
+1. Open https://toolsure.vercel.app (Swedish) or `/en` (English) and show the landing page: who it is for, what is sent to the AI, how it works.
+2. Click **Try it for free** and upload `demo/kvarnbacken-tech-policy-sv.pdf` (or `-en.pdf`), or use **Download an example policy** on the upload screen.
+3. **Review:** point out the hidden details (`[EMAIL_1]`, personal ID number, amounts), the confidential section, and **What will be sent**. Tick the consent box and continue.
+4. **Pick tools:** select ChatGPT, Google Gemini and DeepSeek.
+5. **Report:** show the overall level, a tool card with the policy quote and source links, the recorded AI incidents and the known security flaws (CVEs), then **Print or save as PDF**.
+6. Note that the uploaded policy has now been deleted from the browser. **Start a new check** begins again.
+
+The free Groq tier allows about one full analysis per minute. If you run two in a row, the report shows a short countdown and retries by itself.
+
+### Deployment
+
+Hosted on Vercel (Hobby plan), project `toolsure`. Set `GROQ_API_KEY`, `NVD_API_KEY` and `GROQ_MODEL` under **Settings → Environment Variables** for Production and Preview. With the GitHub repository connected (**Settings → Git**), every merge to `main` deploys to production and every pull request gets a preview link. A manual deploy is `npx vercel deploy --prod`.
 
 ### AI incident data
 
