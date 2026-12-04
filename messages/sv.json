@@ -361,9 +361,12 @@
       "copy": "Kopiera som text",
       "copied": "Rapporten är kopierad",
       "back": "Tillbaka till verktygen",
-      "otherLanguage": "Rapporten skapades på engelska. Gör en ny kontroll om du vill ha den på svenska.",
       "cleared": "Din fil och den filtrerade texten har tagits bort från webbläsaren. Bara rapporten finns kvar tills du stänger fliken.",
-      "newCheck": "Gör en ny kontroll"
+      "newCheck": "Gör en ny kontroll",
+      "translation": {
+        "working": "Rapporten översätts till svenska …",
+        "failed": "Rapporten kunde inte översättas just nu, så den visas på engelska."
+      }
     }
   },
   "notFound": {

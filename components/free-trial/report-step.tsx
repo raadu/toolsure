@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, Copy, LoaderCircle, Printer, RefreshCw, RotateCcw, ShieldCheck, TriangleAlert } from "lucide-react";
+import { ArrowLeft, Copy, Languages, LoaderCircle, Printer, RefreshCw, RotateCcw, ShieldCheck, TriangleAlert } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { reportToText } from "@/components/report/report-text";
@@ -11,8 +11,13 @@ import { fmt } from "@/i18n/format";
 import { useI18n } from "@/i18n/provider";
 import type { AnalyzeResult } from "@/lib/analyze/run";
 
-/** A finished report, stored with what it was made from. */
-export type StoredReport = { key: string; locale: "sv" | "en"; result: AnalyzeResult };
+type Locale = "sv" | "en";
+
+/**
+ * A finished report: the original, in the language it was made in, plus any
+ * translation made later when the visitor switches language.
+ */
+export type StoredReport = { key: string; original: Locale; results: Partial<Record<Locale, AnalyzeResult>> };
 
 type ErrorState = { code: "busy" | "timeout" | "not-configured" | "ai-error" | "network"; retryAfter?: number };
 
@@ -31,6 +36,7 @@ export function ReportStep({
   toolIds,
   stored,
   onStored,
+  onTranslated,
   onBack,
   onStartOver,
 }: {
@@ -38,6 +44,7 @@ export function ReportStep({
   toolIds: string[];
   stored: StoredReport | null;
   onStored: (report: StoredReport) => void;
+  onTranslated: (locale: Locale, result: AnalyzeResult) => void;
   onBack: () => void;
   onStartOver: () => void;
 }) {
@@ -73,7 +80,7 @@ export function ReportStep({
       if (abort.signal.aborted) return;
       if (res.ok && data?.report) {
         autoRetries.current = 0;
-        onStored({ key, locale, result: data as AnalyzeResult });
+        onStored({ key, original: locale, results: { [locale]: data as AnalyzeResult } });
         setLoading(false);
         return;
       }
@@ -127,6 +134,75 @@ export function ReportStep({
     }
   }, [countdown, error, run]);
 
+  // The report in the language on screen, or the original while it is being translated.
+  const shown = current ? (current.results[locale] ?? current.results[current.original]) : undefined;
+  const needsTranslation = !!current && !current.results[locale];
+  const [translating, setTranslating] = useState(false);
+  const [translateError, setTranslateError] = useState<ErrorState | null>(null);
+  const translateRetries = useRef(0);
+  const translateController = useRef<AbortController | null>(null);
+
+  const translate = useCallback(async () => {
+    const source = current?.results[current.original];
+    if (!current || !source) return;
+    translateController.current?.abort();
+    const abort = new AbortController();
+    translateController.current = abort;
+    setTranslating(true);
+    setTranslateError(null);
+    try {
+      const res = await fetch("/api/translate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          from: current.original,
+          to: locale,
+          report: source.report,
+          regulationIds: source.sources.regulations.map((r) => r.id),
+        }),
+        signal: abort.signal,
+      });
+      const data = await res.json().catch(() => null);
+      if (abort.signal.aborted) return;
+      if (res.ok && data?.report) {
+        onTranslated(locale, {
+          ...source,
+          report: data.report,
+          sources: { ...source.sources, regulations: data.regulations },
+        });
+      } else {
+        setTranslateError(
+          data?.error === "busy"
+            ? { code: "busy", retryAfter: Math.min(90, Number(data.retryAfter) || 30) }
+            : { code: "ai-error" },
+        );
+      }
+    } catch {
+      if (!abort.signal.aborted) setTranslateError({ code: "network" });
+    }
+    if (!abort.signal.aborted) setTranslating(false);
+  }, [current, locale, onTranslated]);
+
+  // Translate as soon as the visitor views the report in the other language.
+  useEffect(() => {
+    if (!needsTranslation) return;
+    translateRetries.current = 0;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- starting a request for missing data
+    void translate();
+    return () => translateController.current?.abort();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [needsTranslation, locale]);
+
+  // When the free AI quota is used up, wait and try again by itself (twice at most).
+  useEffect(() => {
+    if (translateError?.code !== "busy" || translateRetries.current >= MAX_AUTO_RETRIES) return;
+    const timer = setTimeout(() => {
+      translateRetries.current++;
+      void translate();
+    }, (translateError.retryAfter ?? 30) * 1000);
+    return () => clearTimeout(timer);
+  }, [translateError, translate]);
+
   const print = () => {
     // Open the collapsed parts so they are printed too.
     reportRef.current?.querySelectorAll("details").forEach((d) => (d.open = true));
@@ -134,9 +210,9 @@ export function ReportStep({
   };
 
   const copy = async () => {
-    if (!current) return;
+    if (!shown) return;
     try {
-      await navigator.clipboard.writeText(reportToText(current.result, dict));
+      await navigator.clipboard.writeText(reportToText(shown, dict));
       toast.success(t.copied);
     } catch {
       // Clipboard blocked: nothing else to do.
@@ -201,7 +277,7 @@ export function ReportStep({
     );
   }
 
-  if (error || !current) {
+  if (error || !current || !shown) {
     const message =
       error?.code === "busy"
         ? fmt(t.errors.busy, { seconds: countdown })
@@ -233,10 +309,32 @@ export function ReportStep({
 
   return (
     <div ref={reportRef} className="flex flex-col gap-8">
-      {current.locale !== locale && (
-        <p className="rounded-xl border p-4 print:hidden">{t.otherLanguage}</p>
+      {needsTranslation && (translating || translateError) && (
+        <div
+          role={translateError ? "alert" : "status"}
+          className="flex flex-col gap-3 rounded-xl border p-4 print:hidden sm:flex-row sm:items-center"
+        >
+          <p className="flex flex-1 gap-2">
+            {translating ? (
+              <LoaderCircle aria-hidden="true" className="mt-0.5 size-5 shrink-0 animate-spin motion-reduce:animate-none" />
+            ) : (
+              <Languages aria-hidden="true" className="mt-0.5 size-5 shrink-0" />
+            )}
+            {translating
+              ? t.translation.working
+              : translateError?.code === "busy"
+                ? fmt(t.errors.busy, { seconds: translateError.retryAfter ?? 30 })
+                : t.translation.failed}
+          </p>
+          {translateError && !translating && (
+            <Button variant="outline" onClick={() => void translate()}>
+              <RefreshCw aria-hidden="true" data-icon="inline-start" />
+              {t.errors.retry}
+            </Button>
+          )}
+        </div>
       )}
-      <ReportView result={current.result} />
+      <ReportView result={shown} />
       {finishedActions}
     </div>
   );

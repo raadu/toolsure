@@ -15,6 +15,7 @@ import {
   manualFinding,
   type Range,
 } from "@/lib/redact/redact";
+import type { AnalyzeResult } from "@/lib/analyze/run";
 import type { Finding } from "@/lib/redact/types";
 import { ReviewStep } from "./review-step";
 import { type Step, Stepper } from "./stepper";
@@ -53,7 +54,7 @@ const INITIAL: TrialState = {
   report: null,
 };
 
-const STORAGE_KEY = "toolsure:free-trial:v2";
+const STORAGE_KEY = "toolsure:free-trial:v3";
 
 /** Trims whitespace from the ends of a selected range. */
 function trimRange(text: string, { start, end }: Range): Range {
@@ -101,6 +102,11 @@ export function FreeTrialWizard() {
   // policy and everything derived from it.
   const storeReport = useCallback(
     (report: StoredReport) => setState({ ...INITIAL, step: "report", report }),
+    [setState],
+  );
+  const storeTranslation = useCallback(
+    (locale: "sv" | "en", result: AnalyzeResult) =>
+      setState((s) => (s.report ? { ...s, report: { ...s.report, results: { ...s.report.results, [locale]: result } } } : s)),
     [setState],
   );
   const finished = state.report !== null;
@@ -233,6 +239,7 @@ export function FreeTrialWizard() {
           toolIds={chosenTools.map((tool) => tool.id)}
           stored={state.report}
           onStored={storeReport}
+          onTranslated={storeTranslation}
           onBack={() => goTo("tools")}
           onStartOver={reset}
         />
