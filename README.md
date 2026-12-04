@@ -67,7 +67,7 @@ Small and medium-sized service companies in the EU, such as consultancies, agenc
 | UI | Tailwind CSS, shadcn/ui, responsive and WCAG 2.1 AA |
 | Languages | Next.js built-in i18n (`proxy.ts`, `app/[lang]`, JSON dictionaries in `messages/`). Swedish (`/sv`) is the default, and English (`/en`) is also available |
 | AI | [Groq](https://groq.com) free tier (Llama 3.3 70B) through one stateless API route |
-| Data sources | Curated EU regulation summaries, a curated AI-incident snapshot, and the live [NVD CVE API](https://nvd.nist.gov/developers/start-here) |
+| Data sources | Curated EU regulation summaries, an offline [AI Incident Database](https://incidentdatabase.ai/) snapshot (CC BY-SA 4.0, see [docs/INCIDENTS.md](docs/INCIDENTS.md)), and the live [NVD CVE API](https://nvd.nist.gov/developers/start-here) |
 | Hosting | Vercel (free tier) |
 | Storage | None. Only the browser's `localStorage` |
 
@@ -85,6 +85,10 @@ npm run dev                  # http://localhost:3000
 |---|---|---|
 | `GROQ_API_KEY` | Yes | Free key from https://console.groq.com |
 | `NVD_API_KEY` | No | Raises the NVD rate limit |
+
+### AI incident data
+
+`npm run import:aiid -- --download` refreshes `data/aiid-incidents.json` from the newest AIID export, and `npm run demo:incidents` shows the query module in action. See [docs/INCIDENTS.md](docs/INCIDENTS.md).
 
 ### Project plan
 
