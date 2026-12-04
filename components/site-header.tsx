@@ -1,9 +1,8 @@
 import Link from "next/link";
 import { ShieldCheck } from "lucide-react";
-import { buttonVariants } from "@/components/ui/button";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
-import { cn } from "@/lib/utils";
+import { HeaderCta } from "./header-cta";
 import { LanguageSwitcher } from "./language-switcher";
 
 const navLinkClass =
@@ -45,12 +44,7 @@ export function SiteHeader({ locale, dict }: { locale: Locale; dict: Dictionary 
         </nav>
 
         <div className="flex items-center gap-3">
-          <Link
-            href={`${home}/free-trial`}
-            className={cn(buttonVariants({ size: "sm" }), "max-[360px]:hidden")}
-          >
-            {dict.nav.cta}
-          </Link>
+          <HeaderCta href={`${home}/free-trial`} label={dict.nav.cta} />
           <LanguageSwitcher />
         </div>
       </div>
