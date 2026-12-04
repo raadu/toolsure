@@ -53,9 +53,9 @@ export function ToolsStep({
               <li key={tool.id}>
                 <label
                   className={cn(
-                    "relative flex h-full min-h-24 cursor-pointer items-center gap-4 rounded-2xl border-2 bg-card p-4 pr-12 text-left transition-colors sm:min-h-36 sm:flex-col sm:items-start sm:justify-center sm:p-5",
+                    "relative flex h-full min-h-24 cursor-pointer items-center gap-4 rounded-xl border bg-card p-4 pr-12 text-left transition-colors sm:min-h-36 sm:flex-col sm:items-start sm:justify-center sm:p-5",
                     "has-focus-visible:ring-4 has-focus-visible:ring-ring/40",
-                    on ? "border-primary bg-accent" : "border-border hover:border-primary/60 hover:bg-accent/40",
+                    on ? "border-primary bg-accent ring-1 ring-primary" : "border-border hover:border-pine-500 hover:bg-pine-100",
                   )}
                 >
                   <input
@@ -72,11 +72,11 @@ export function ToolsStep({
                   <span
                     aria-hidden="true"
                     className={cn(
-                      "absolute top-3 right-3 flex size-6 items-center justify-center rounded-full border-2",
+                      "absolute top-3 right-3 flex size-5 items-center justify-center rounded-full border",
                       on ? "border-primary bg-primary text-primary-foreground" : "border-input bg-background",
                     )}
                   >
-                    {on && <Check className="size-4" strokeWidth={3} />}
+                    {on && <Check className="size-3.5" strokeWidth={3} />}
                   </span>
                 </label>
               </li>
@@ -90,7 +90,7 @@ export function ToolsStep({
 
       <div className="flex flex-col gap-4">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-          <Button size="lg" className="order-1 sm:order-2" disabled={selected.length === 0} onClick={onNext}>
+          <Button size="lg" variant="brand" className="order-1 sm:order-2" disabled={selected.length === 0} onClick={onNext}>
             {t.next}
             <ArrowRight aria-hidden="true" data-icon="inline-end" />
           </Button>

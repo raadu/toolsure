@@ -75,7 +75,7 @@ export function RedactedDocument({ segments, onShowCover, onHideFinding, onHideR
         onMouseUp={readSelection}
         onKeyUp={readSelection}
         onScroll={() => setSelection(null)}
-        className="max-h-[70vh] overflow-auto rounded-2xl border bg-card p-5 text-[0.95rem] leading-8 whitespace-pre-wrap outline-none focus-visible:ring-3 focus-visible:ring-ring/50 sm:p-7"
+        className="max-h-[70vh] overflow-auto rounded-xl border bg-card p-5 text-[0.95rem] leading-8 whitespace-pre-wrap outline-none focus-visible:ring-3 focus-visible:ring-ring/50 sm:p-7"
       >
         {segments.map((seg) => {
           const typeLabel = (f: Finding) => t.types[f.type];

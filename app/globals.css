@@ -24,6 +24,13 @@
   --color-chart-2: var(--chart-2);
   --color-chart-1: var(--chart-1);
   --color-ring: var(--ring);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-cta: var(--cta);
+  --color-cta-hover: var(--cta-hover);
+  --color-cta-border: var(--cta-border);
+  --color-cta-foreground: var(--cta-foreground);
   --color-risk-high: var(--risk-high);
   --color-risk-high-bg: var(--risk-high-bg);
   --color-risk-medium: var(--risk-medium);
@@ -41,6 +48,9 @@
   --color-secondary: var(--secondary);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-pine-100: var(--pine-100);
+  --color-pine-500: var(--pine-500);
   --color-popover-foreground: var(--popover-foreground);
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
@@ -55,25 +65,58 @@
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  /* ToolSure brand: calm neutral base with one trust-blue accent. */
-  --primary: oklch(0.48 0.16 258);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.96 0.012 258);
-  --secondary-foreground: oklch(0.3 0.08 258);
-  --muted: oklch(0.97 0.004 258);
-  --muted-foreground: oklch(0.48 0.01 258);
-  --accent: oklch(0.95 0.025 258);
-  --accent-foreground: oklch(0.3 0.08 258);
+  /*
+   * ToolSure palette: one green scale built from three brand colours.
+   *   Dark   #082c25  primary actions, links, stepper, redaction codes
+   *   Medium #dcede0  cards, panels, "Try it for free"
+   *   Light  #f2f7ef  page background
+   * Text contrast (WCAG AA) is checked against bg, card and accent; the
+   * mid greens (pine-500/600) are for borders, focus and motion, not text.
+   */
+  --pine-25: #f9fbf8;
+  --pine-50: #f2f7ef;
+  --pine-100: #e7f1e8;
+  --pine-200: #dcede0;
+  --pine-250: #cde3d3;
+  --pine-300: #c3d8c8;
+  --pine-400: #a2c4ac;
+  --pine-450: #8db89b;
+  --pine-500: #5a8670;
+  --pine-600: #3f7a63;
+  --pine-800: #164a3d;
+  --pine-950: #082c25;
+  --pine-ink: #0c1f1b;
+  --pine-ink-muted: #4a635a;
+
+  --background: var(--pine-50);
+  --foreground: var(--pine-ink);
+  --card: var(--pine-200);
+  --card-foreground: var(--pine-ink);
+  --popover: var(--pine-25);
+  --popover-foreground: var(--pine-ink);
+  --primary: var(--pine-950);
+  --primary-hover: var(--pine-800);
+  --primary-foreground: var(--pine-50);
+  --secondary: var(--pine-250);
+  --secondary-foreground: var(--pine-950);
+  --muted: var(--pine-200);
+  --muted-foreground: var(--pine-ink-muted);
+  --accent: var(--pine-250);
+  --accent-foreground: var(--pine-950);
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.91 0.006 258);
-  --input: oklch(0.88 0.008 258);
-  --ring: oklch(0.55 0.16 258);
+  --border: var(--pine-300);
+  --input: var(--pine-500);
+  --ring: var(--pine-600);
+  /* Aliases kept for the step-by-step actions. */
+  --brand: var(--primary);
+  --brand-hover: var(--primary-hover);
+  --brand-foreground: var(--primary-foreground);
+  /* "Try it for free" buttons: solid Medium with dark text and a darker edge. */
+  --cta: var(--pine-200);
+  --cta-hover: var(--pine-250);
+  --cta-border: var(--pine-450);
+  --cta-foreground: var(--pine-950);
+  --cta-wave: var(--pine-600);
   /* Risk levels: always shown together with an icon and a text label. */
   --risk-high: oklch(0.52 0.2 27);
   --risk-high-bg: oklch(0.96 0.03 27);
@@ -147,6 +190,24 @@
   h4 {
     @apply font-heading;
   }
+  /* Everything clickable shows the hand cursor (Tailwind 4 no longer sets it on buttons). */
+  a[href],
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"],
+  [role="switch"],
+  [role="checkbox"],
+  summary,
+  label:has(input:not(:disabled)),
+  input[type="checkbox"]:not(:disabled),
+  input[type="file"]:not(:disabled),
+  select:not(:disabled) {
+    cursor: pointer;
+  }
+  button:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -168,6 +229,44 @@
       animation-timeline: view();
       animation-range: entry 0% cover 22%;
     }
+  }
+}
+
+/* Radiating wave around the main "Try it for free" button: two rings that
+   spread out and fade, half a cycle apart. Only when motion is allowed. */
+.cta-wave {
+  position: relative;
+  isolation: isolate;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cta-wave::before,
+  .cta-wave::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    animation: cta-wave 2.8s cubic-bezier(0.2, 0.6, 0.35, 1) infinite;
+  }
+  .cta-wave::after {
+    animation-delay: 1.4s;
+  }
+  .cta-wave:hover::before,
+  .cta-wave:hover::after,
+  .cta-wave:focus-visible::before,
+  .cta-wave:focus-visible::after {
+    animation-play-state: paused;
+    opacity: 0;
+  }
+}
+
+@keyframes cta-wave {
+  from {
+    box-shadow: 0 0 0 0 color-mix(in oklch, var(--wave-color, var(--cta-wave)) 55%, transparent);
+  }
+  to {
+    box-shadow: 0 0 0 18px color-mix(in oklch, var(--wave-color, var(--cta-wave)) 0%, transparent);
   }
 }
 

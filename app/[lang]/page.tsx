@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { Benefits } from "@/components/landing/benefits";
+import { ClosingCta } from "@/components/landing/closing-cta";
 import { Hero } from "@/components/landing/hero";
 import { Team } from "@/components/landing/team";
 import { UseCases } from "@/components/landing/use-cases";
@@ -15,8 +16,9 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
     <>
       <Hero locale={lang} dict={dict.home.hero} />
       <UseCases dict={dict.home.useCases} />
-      <Benefits locale={lang} dict={dict.home.benefits} />
+      <Benefits dict={dict.home.benefits} />
       <Team dict={dict.home.team} />
+      <ClosingCta locale={lang} dict={dict.home.benefits.cta} />
     </>
   );
 }

@@ -34,7 +34,10 @@ type TrialState = {
   consent: boolean;
   /** Ids of the AI tools the company uses (see data/tools.ts). */
   tools: string[];
-  /** The last report, so a reload or language switch does not ask the AI again. */
+  /**
+   * The finished report. Once it exists, the file, the filtered text and the
+   * other choices are deleted, and the only way on is a new check.
+   */
   report: StoredReport | null;
 };
 
@@ -50,7 +53,7 @@ const INITIAL: TrialState = {
   report: null,
 };
 
-const STORAGE_KEY = "toolsure:free-trial:v1";
+const STORAGE_KEY = "toolsure:free-trial:v2";
 
 /** Trims whitespace from the ends of a selected range. */
 function trimRange(text: string, { start, end }: Range): Range {
@@ -94,10 +97,13 @@ export function FreeTrialWizard() {
   }, [state.step, ready]);
 
   const goTo = (step: Step) => setState((s) => ({ ...s, step }));
+  // A finished report ends the check: keep only the report, drop the uploaded
+  // policy and everything derived from it.
   const storeReport = useCallback(
-    (report: StoredReport) => setState((s) => ({ ...s, report })),
+    (report: StoredReport) => setState({ ...INITIAL, step: "report", report }),
     [setState],
   );
+  const finished = state.report !== null;
 
   /** Any change to what is hidden asks for consent again. */
   const updateRedactions = (change: (s: TrialState) => Partial<TrialState>) =>
@@ -135,13 +141,15 @@ export function FreeTrialWizard() {
       <div className="flex flex-col gap-6" aria-hidden="true">
         <Skeleton className="h-12 w-full" />
         <Skeleton className="h-10 w-2/3" />
-        <Skeleton className="h-56 w-full rounded-2xl" />
+        <Skeleton className="h-56 w-full rounded-xl" />
       </div>
     );
   }
 
   const heading =
-    state.step === "upload"
+    finished
+      ? { title: t.report.title, intro: t.report.intro }
+      : state.step === "upload"
       ? { title: t.title, intro: t.intro }
       : state.step === "review"
         ? { title: t.review.title, intro: t.review.intro }
@@ -157,9 +165,13 @@ export function FreeTrialWizard() {
       <Stepper
         current={state.step}
         canGoTo={(step) =>
-          step === "upload" || (step === "review" && !!state.doc) || (step === "tools" && state.consent) ||
-          (step === "report" && state.consent && chosenTools.length > 0)
+          !finished &&
+          (step === "upload" ||
+            (step === "review" && !!state.doc) ||
+            (step === "tools" && state.consent) ||
+            (step === "report" && state.consent && chosenTools.length > 0))
         }
+        allDone={finished}
         onGoTo={goTo}
       />
 
@@ -174,7 +186,7 @@ export function FreeTrialWizard() {
         {heading.intro && <p className="max-w-3xl text-lg text-pretty text-muted-foreground">{heading.intro}</p>}
       </header>
 
-      {state.step === "upload" && (
+      {state.step === "upload" && !finished && (
         <UploadStep
           doc={state.doc}
           hiddenCount={hiddenFindings.length}
@@ -184,7 +196,7 @@ export function FreeTrialWizard() {
         />
       )}
 
-      {state.step === "review" && state.doc && (
+      {state.step === "review" && !finished && state.doc && (
         <ReviewStep
           segments={segments}
           findings={findings}
@@ -205,7 +217,7 @@ export function FreeTrialWizard() {
         />
       )}
 
-      {state.step === "tools" && (
+      {state.step === "tools" && !finished && (
         <ToolsStep
           selected={chosenTools.map((tool) => tool.id)}
           onChange={(tools) => setState((s) => ({ ...s, tools }))}
@@ -215,7 +227,7 @@ export function FreeTrialWizard() {
         />
       )}
 
-      {state.step === "report" && (
+      {(state.step === "report" || finished) && (
         <ReportStep
           policyText={sentText}
           toolIds={chosenTools.map((tool) => tool.id)}
