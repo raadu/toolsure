@@ -12,20 +12,21 @@ export const metadata: Metadata = {
 export default function GlobalNotFound() {
   return (
     <html lang="sv" className={`${fontVariables} h-full antialiased`}>
-      <body className="flex min-h-full flex-col items-center justify-center gap-6 px-4 text-center">
-        <p className="text-6xl font-semibold text-primary">404</p>
-        <h1 className="text-2xl font-semibold">
-          Sidan hittades inte <span className="text-muted-foreground">/</span>{" "}
-          <span lang="en">Page not found</span>
-        </h1>
-        <div className="flex gap-3">
-          <Link className="rounded-lg bg-primary px-5 py-3 font-medium text-primary-foreground" href="/sv">
-            Till startsidan
-          </Link>
-          <Link lang="en" className="rounded-lg border px-5 py-3 font-medium" href="/en">
-            Go to home page
-          </Link>
-        </div>
+      <body className="flex min-h-full flex-col">
+        <main className="flex flex-1 flex-col items-center justify-center gap-6 px-4 text-center">
+          <p className="text-6xl font-semibold text-primary">404</p>
+          <h1 className="text-2xl font-semibold">
+            Sidan hittades inte <span className="text-muted-foreground">/</span> <span lang="en">Page not found</span>
+          </h1>
+          <div className="flex gap-3">
+            <Link className="rounded-lg bg-primary px-5 py-3 font-medium text-primary-foreground" href="/sv">
+              Till startsidan
+            </Link>
+            <Link lang="en" className="rounded-lg border px-5 py-3 font-medium" href="/en">
+              Go to home page
+            </Link>
+          </div>
+        </main>
       </body>
     </html>
   );

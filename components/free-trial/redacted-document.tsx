@@ -90,7 +90,7 @@ export function RedactedDocument({ segments, onShowCover, onHideFinding, onHideR
                 data-end={seg.end}
                 data-kind="cover"
                 aria-pressed="true"
-                aria-label={fmt(t.hiddenMark, { type: typeLabel(cover.primary) })}
+                aria-label={`${cover.token}. ${fmt(t.hiddenMark, { type: typeLabel(cover.primary) })}`}
                 title={fmt(t.hiddenMark, { type: typeLabel(cover.primary) })}
                 onClick={() => onShowCover(cover)}
                 className="mx-px inline rounded bg-primary box-decoration-clone px-1 py-0.5 align-baseline font-mono text-[0.8em] leading-none font-medium text-primary-foreground outline-none hover:bg-primary/85 focus-visible:ring-3 focus-visible:ring-ring/60"
